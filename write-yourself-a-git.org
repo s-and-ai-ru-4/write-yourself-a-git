@@ -2004,18 +2004,29 @@ And a function to do the actual work:
 
 #+BEGIN_SRC python :tangle libwyag.py
   def tree_checkout(repo, tree, path):
-      for item in tree.items:
-          obj = object_read(repo, item.sha)
-          dest = os.path.join(path, item.path)
+      """Write the contents of TREE into the existing, empty directory PATH."""
+      for entry in tree.items:
+          child = object_read(repo, entry.sha)
+          dest = os.path.join(path, entry.path)
 
-          if obj.fmt == b'tree':
+          if child.fmt == b'tree':
+              # Subdirectory: must not exist yet (mkdir raises otherwise).
               os.mkdir(dest)
-              tree_checkout(repo, obj, dest)
-          elif obj.fmt == b'blob':
+              tree_checkout(repo, child, dest)
+          elif child.fmt == b'blob':
               # @TODO Support symlinks (identified by mode 12****)
+              # For now every blob, symlinks included, is a regular file.
               with open(dest, 'wb') as f:
-                  f.write(obj.blobdata)
+                  f.write(child.blobdata)
+          # Any other entry type (e.g. a submodule's commit) is skipped.
 #+END_SRC
+
+=tree_checkout= only materializes what the commit stores: directories
+(recursively) and files.  It never reads the index or the working tree,
+so staged and unstaged edits are not part of its output.  The target
+directory must be empty, because =os.mkdir= refuses to overwrite
+existing entries.  Entries that are neither trees nor blobs, such as
+submodules, are skipped on purpose.
 
 * Refs, tags and branches
 ** What a ref is, and the show-ref command

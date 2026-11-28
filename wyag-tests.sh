@@ -147,6 +147,31 @@ cd ..
 diff -r temp1 temp2
 rm -rf temp1 temp2
 
+step checkout-committed-only
+# tree_checkout writes only committed content: staged and unstaged
+# edits must not show up, and a non-empty target must be rejected.
+mkdir tc-repo tc-out
+cd tc-repo
+git init -q
+printf 'alpha\n' > notes.txt
+printf 'beta\n' > "a b.txt"
+git add .
+git -c user.name=t -c user.email=t@t commit --no-gpg-sign -qm c1
+printf 'staged\n' >> notes.txt
+git add notes.txt
+printf 'unstaged\n' >> "a b.txt"
+"$wyag" checkout HEAD ../tc-out
+cd ..
+[ "$(cat tc-out/notes.txt)" = "alpha" ] || { echo "staged edit leaked into checkout"; exit 1; }
+[ "$(cat "tc-out/a b.txt")" = "beta" ] || { echo "unstaged edit leaked into checkout"; exit 1; }
+cd tc-repo
+if "$wyag" checkout HEAD ../tc-out 2>/dev/null; then
+    echo "checkout into a non-empty directory should have failed"
+    exit 1
+fi
+cd ..
+rm -rf tc-repo tc-out
+
 step rev-parse
 cd left
 "$wyag" rev-parse HEAD  > ../file1

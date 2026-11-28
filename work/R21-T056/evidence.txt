@@ -1,0 +1,19 @@
+tools: git version 2.55.0 | Python 3.14.7 | GNU Make 3.81
+$ git init -q  [cwd=/var/folders/p3/4xj9x1bd1qj3fsn0cns7crs40000gp/T/tmpexqpvj7e/repo] -> exit 0
+$ git add .  [cwd=/var/folders/p3/4xj9x1bd1qj3fsn0cns7crs40000gp/T/tmpexqpvj7e/repo] -> exit 0
+$ git commit -qm c1  [cwd=/var/folders/p3/4xj9x1bd1qj3fsn0cns7crs40000gp/T/tmpexqpvj7e/repo] -> exit 0
+$ git add notes.txt  [cwd=/var/folders/p3/4xj9x1bd1qj3fsn0cns7crs40000gp/T/tmpexqpvj7e/repo] -> exit 0
+expected files: ['a b.txt', 'notes.txt', 'sub/inner.txt']
+$ /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 /Users/Rahul/write-yourself-a-git/wyag checkout HEAD /var/folders/p3/4xj9x1bd1qj3fsn0cns7crs40000gp/T/tmpexqpvj7e/out  [cwd=/var/folders/p3/4xj9x1bd1qj3fsn0cns7crs40000gp/T/tmpexqpvj7e/repo] -> exit 0
+PASS: wyag checkout HEAD into empty dir exits 0
+actual files:   ['a b.txt', 'notes.txt', 'sub/inner.txt']
+PASS: checked-out tree equals git archive HEAD
+PASS: staged edit is NOT in the checkout (notes.txt == 'alpha\n')
+PASS: unstaged edit is NOT in the checkout; filename with space works
+$ /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 /Users/Rahul/write-yourself-a-git/wyag checkout HEAD /var/folders/p3/4xj9x1bd1qj3fsn0cns7crs40000gp/T/tmpexqpvj7e/out  [cwd=/var/folders/p3/4xj9x1bd1qj3fsn0cns7crs40000gp/T/tmpexqpvj7e/repo] -> exit 1
+PASS: non-empty target dir is rejected (non-zero exit)
+PASS: rejected checkout leaves target unchanged
+$ /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 /Users/Rahul/write-yourself-a-git/wyag checkout HEAD /var/folders/p3/4xj9x1bd1qj3fsn0cns7crs40000gp/T/tmpexqpvj7e/afile  [cwd=/var/folders/p3/4xj9x1bd1qj3fsn0cns7crs40000gp/T/tmpexqpvj7e/repo] -> exit 1
+PASS: target that is a file is rejected
+PASS: at least 2 assertions executed (zero-case run rejected)
+OK: 8 assertions passed
