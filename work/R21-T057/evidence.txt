@@ -1,0 +1,30 @@
+tools: git version 2.55.0 | Python 3.14.7 | GNU Make 3.81
+before (no repo): ['a b.txt', 'notes.txt']
+$ /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 /Users/Rahul/write-yourself-a-git/wyag hash-object -w notes.txt  [cwd=/var/folders/p3/4xj9x1bd1qj3fsn0cns7crs40000gp/T/tmp97vley16/work] -> exit 1
+PASS: hash-object -w outside a repo exits 1
+PASS: stderr carries the new diagnostic
+stderr last line: Exception: No git directory: hash-object -w must be run inside a repository (create one with wyag init), or drop -w to only print the hash.
+PASS: failed invocation changed nothing (no .git created)
+$ /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 /Users/Rahul/write-yourself-a-git/wyag hash-object notes.txt  [cwd=/var/folders/p3/4xj9x1bd1qj3fsn0cns7crs40000gp/T/tmp97vley16/work] -> exit 0
+PASS: hash-object without -w works outside a repo and matches the blob hash
+PASS: no -w: still nothing written
+$ /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 /Users/Rahul/write-yourself-a-git/wyag hash-object nope.txt  [cwd=/var/folders/p3/4xj9x1bd1qj3fsn0cns7crs40000gp/T/tmp97vley16/work] -> exit 1
+PASS: nonexistent file is rejected
+$ git init -q  [cwd=/var/folders/p3/4xj9x1bd1qj3fsn0cns7crs40000gp/T/tmp97vley16/work] -> exit 0
+$ git add .  [cwd=/var/folders/p3/4xj9x1bd1qj3fsn0cns7crs40000gp/T/tmp97vley16/work] -> exit 0
+$ git commit -qm c1  [cwd=/var/folders/p3/4xj9x1bd1qj3fsn0cns7crs40000gp/T/tmp97vley16/work] -> exit 0
+$ git add notes.txt  [cwd=/var/folders/p3/4xj9x1bd1qj3fsn0cns7crs40000gp/T/tmp97vley16/work] -> exit 0
+$ /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 /Users/Rahul/write-yourself-a-git/wyag hash-object -w notes.txt  [cwd=/var/folders/p3/4xj9x1bd1qj3fsn0cns7crs40000gp/T/tmp97vley16/work] -> exit 0
+PASS: corrected invocation exits 0 for 'notes.txt'
+PASS: sha for 'notes.txt' equals the blob hash of the file on disk
+PASS: object for 'notes.txt' was written to the database
+$ git cat-file -p 9fbf57365b84784b8727fbc6072d446189878f23  [cwd=/var/folders/p3/4xj9x1bd1qj3fsn0cns7crs40000gp/T/tmp97vley16/work] -> exit 0
+PASS: git cat-file reads back the content of 'notes.txt'
+$ /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 /Users/Rahul/write-yourself-a-git/wyag hash-object -w a b.txt  [cwd=/var/folders/p3/4xj9x1bd1qj3fsn0cns7crs40000gp/T/tmp97vley16/work] -> exit 0
+PASS: corrected invocation exits 0 for 'a b.txt'
+PASS: sha for 'a b.txt' equals the blob hash of the file on disk
+PASS: object for 'a b.txt' was written to the database
+$ git cat-file -p eecf002843e39d58e906016cb81535c8e2489dec  [cwd=/var/folders/p3/4xj9x1bd1qj3fsn0cns7crs40000gp/T/tmp97vley16/work] -> exit 0
+PASS: git cat-file reads back the content of 'a b.txt'
+PASS: at least 2 assertions executed (zero-case run rejected)
+OK: 15 assertions passed

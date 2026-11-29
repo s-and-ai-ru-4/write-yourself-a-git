@@ -43,6 +43,27 @@ cd ..
 ls left/.git/objects/b1/7df541639ec7814a9ad274e177d9f8da1eb951 > /dev/null
 ls right/.git/objects/b1/7df541639ec7814a9ad274e177d9f8da1eb951 > /dev/null
 
+step hash-object-needs-repo
+# hash-object -w outside a repository must fail with a hint; the
+# corrected invocation (inside a repository) must match git.
+mkdir ho-norepo
+cd ho-norepo
+printf 'alpha\n' > notes.txt
+if err=$("$wyag" hash-object -w notes.txt 2>&1); then
+    echo "hash-object -w outside a repository should have failed"
+    exit 1
+fi
+case "$err" in
+    *"must be run inside a repository"*) ;;
+    *) echo "missing diagnostic: $err"; exit 1 ;;
+esac
+git init -q
+"$wyag" hash-object -w notes.txt > ../ho-wyag.out
+git hash-object notes.txt > ../ho-git.out
+cd ..
+cmp ho-wyag.out ho-git.out
+rm -rf ho-norepo ho-wyag.out ho-git.out
+
 step cat-file
 cd left
 "$wyag" cat-file blob b17d > ../file1

@@ -1044,7 +1044,9 @@ bridge function:
 #+BEGIN_SRC python :tangle libwyag.py
   def cmd_hash_object(args):
       if args.write:
-          repo = repo_find()
+          repo = repo_find(required=False)
+          if repo is None:
+              raise Exception("No git directory: hash-object -w must be run inside a repository (create one with wyag init), or drop -w to only print the hash.")
       else:
           repo = None
 
@@ -1072,6 +1074,13 @@ handled in =object_write()=, above):
 
         return object_write(obj, repo)
 #+END_SRC
+
+*Troubleshooting.* =hash-object -w= writes into the object database, so
+it needs a repository.  Run outside one, it stops with exit status 1 and
+the message "No git directory: hash-object -w must be run inside a
+repository".  The fix is to run it from inside a repository (=wyag init=
+creates one), or to leave out =-w=, which only prints the hash and works
+anywhere.
 
 ** Aside: what about packfiles?
 :PROPERTIES:
