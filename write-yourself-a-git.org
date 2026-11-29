@@ -2093,6 +2093,32 @@ stupid recursive function to collect refs and return them as a dict:
 
 #+BEGIN_SRC python :tangle libwyag.py
   def ref_list(repo, path=None):
+      r"""Collect all Git references under ``path`` as a nested sorted dictionary.
+
+      Usage example (verified by ``work/R21-T045/check.py``):
+
+      Setup (in an isolated temporary repository):
+          $ git init -b main
+          $ printf "alpha\n" > notes.txt
+          $ printf "beta\n" > "space file.txt"
+          $ git add notes.txt "space file.txt"
+          $ git commit -m "Initial commit"
+          $ printf "staged\n" >> notes.txt && git add notes.txt
+          $ printf "unstaged\n" >> "space file.txt"
+
+      Command:
+          $ python3 -c "import libwyag; repo = libwyag.repo_find('.'); print(libwyag.ref_list(repo))"
+          $ ./wyag show-ref
+
+      Expected output and state verification:
+          - ``ref_list(repo)`` returns ``{'heads': {'main': '<40-hex-sha>'}, 'tags': {}}``
+            where ``<40-hex-sha>`` equals ``git rev-parse refs/heads/main``.
+          - ``./wyag show-ref`` prints ``<40-hex-sha> refs/heads/main``, matching
+            ``git show-ref``.
+          - Staged and unstaged changes do not modify ``refs/`` until committed.
+          - Edge/failure case: calling ``ref_list(repo, path="/nonexistent")``
+            raises ``FileNotFoundError``.
+      """
       if not path:
           path = repo_dir(repo, "refs")
       ret = dict()
