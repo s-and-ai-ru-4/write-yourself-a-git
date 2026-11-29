@@ -2237,17 +2237,28 @@ on whether or not =name= is provided.
 
 #+BEGIN_SRC python :tangle libwyag.py
     def cmd_tag(args):
+        """List tags, or create one when a name is given."""
         repo = repo_find()
 
         if args.name:
+            # Create: a lightweight tag unless -a asks for a tag object.
             tag_create(repo,
                        args.name,
                        args.object,
                        create_tag_object = args.create_tag_object)
         else:
+            # List: the names of everything under refs/tags.
             refs = ref_list(repo)
             show_ref(repo, refs["tags"], with_hash=False)
 #+END_SRC
+
+=cmd_tag= lists the tags when no =name= is given.  With a =name= it
+creates a tag pointing at =object= (=HEAD= by default).  Without =-a=
+the tag is a lightweight ref holding the object's hash; with =-a= a tag
+object is written first and the ref points at that.  Like every command
+that touches refs it needs a repository: run outside one, it stops in
+=repo_find= with exit status 1 and "No git directory.", and nothing is
+created.
 
 And we just need one more function to actually create the tag:
 

@@ -160,6 +160,35 @@ git rev-parse 8a617  >> ../file2
 cd ..
 cmp file1 file2
 
+step tag
+cd "$testdir"
+# tag: list, lightweight and annotated tags compared with git, and the
+# failure outside a repository.
+mkdir tg-repo
+cd tg-repo
+git init -q
+printf 'alpha\n' > notes.txt
+printf 'beta\n' > "a b.txt"
+git add .
+git -c user.name=t -c user.email=t@t commit --no-gpg-sign -qm c1
+list=$("$wyag" tag)
+[ -z "$list" ] || { echo "tag list should be empty before any tag: $list"; exit 1; }
+"$wyag" tag v1
+[ "$(git rev-parse v1)" = "$(git rev-parse HEAD)" ] || { echo "lightweight tag v1 does not point at HEAD"; exit 1; }
+"$wyag" tag -a v2
+[ "$(git cat-file -t v2)" = "tag" ] || { echo "tag -a did not create a tag object"; exit 1; }
+list=$("$wyag" tag)
+[ "$(printf '%s\n' "$list" | sort | tr '\n' ' ')" = "v1 v2 " ] || { echo "unexpected tag list: $list"; exit 1; }
+cd ..
+mkdir tg-norepo
+cd tg-norepo
+if "$wyag" tag v9 2>/dev/null; then
+    echo "tag outside a repository should have failed"
+    exit 1
+fi
+cd "$testdir"
+rm -rf tg-repo tg-norepo
+
 step "ls-files "
 cd left
 "$wyag" ls-files > ../file1
