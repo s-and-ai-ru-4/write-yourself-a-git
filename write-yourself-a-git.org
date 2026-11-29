@@ -2068,6 +2068,7 @@ SHA-1 identifier:
 
 #+BEGIN_SRC python :tangle libwyag.py
   def ref_resolve(repo, ref):
+      """Hash that REF points to, following "ref: " links; None when a link ends at a file that does not exist."""
       path = repo_file(repo, ref)
 
       # Sometimes, an indirect reference may be broken.  This is normal
@@ -2086,6 +2087,15 @@ SHA-1 identifier:
       else:
           return data
 #+END_SRC
+
+=ref_resolve= reads nothing but files inside the repository: it never
+runs git and never looks at global configuration.  That is what lets
+the =ref-resolve-isolated= step in =wyag-tests.sh= run it with a stub
+=git= first on =PATH= that fails (and records) if it is ever called.  A
+reference that does not exist yet resolves to =None= instead of raising:
+in a repository with no commits, =HEAD= points at a branch whose file is
+missing.  A symbolic reference (="ref: ..."=) is followed until it
+reaches a hash.
 
 Let's create two small functions, and implement the =show-ref=
 command --- it just lists all references in a repository.  First, a

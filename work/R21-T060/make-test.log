@@ -1,0 +1,42 @@
+emacs --batch write-yourself-a-git.org -f org-babel-tangle
+Unable to read file "/Users/Rahul/write-yourself-a-git/lib/org-html-themes/org/theme-readtheorg-local.setup"
+Unable to read file "/Users/Rahul/write-yourself-a-git/lib/org-html-themes/org/theme-readtheorg-local.setup"
+Could not read ‘org-id-locations’ from ~/.emacs.d/.org-id-locations, setting it to nil
+Can’t guess python-indent-offset, using defaults: 4
+Can’t guess python-indent-offset, using defaults: 4
+Tangled 93 code blocks from write-yourself-a-git.org
+./wyag-tests.sh
+18 ./wyag-tests.sh working on /tmp/wyag-tests
+20 ./wyag-tests.sh Create repos
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+24 ./wyag-tests.sh status
+31 ./wyag-tests.sh hash-object
+37 ./wyag-tests.sh hash-object -w
+46 ./wyag-tests.sh cat-file
+54 ./wyag-tests.sh cat-file with long hash
+62 ./wyag-tests.sh Create commit (git only, nothing is tested)
+86 ./wyag-tests.sh cat-file on commit object without indirection
+94 ./wyag-tests.sh cat-file on tree object redirected from commit
+102 ./wyag-tests.sh Add some directories and commits (git only, nothing is tested)
+131 ./wyag-tests.sh ls-tree
+139 ./wyag-tests.sh checkout
+Updated 3 paths from the index
+150 ./wyag-tests.sh rev-parse
+163 ./wyag-tests.sh ref-resolve-isolated
+190 ./wyag-tests.sh ls-files
+206 ./wyag-tests.sh gitignore
+227 ./wyag-tests.sh THIS WAS A TRIUMPH
+228 ./wyag-tests.sh I'M MAKING A NOTE HERE
+229 ./wyag-tests.sh HUGE SUCCESS

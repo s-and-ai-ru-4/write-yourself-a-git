@@ -160,6 +160,33 @@ git rev-parse 8a617  >> ../file2
 cd ..
 cmp file1 file2
 
+step ref-resolve-isolated
+cd "$testdir"
+# ref_resolve must work from repository files alone: no global git
+# config, and no external git (a stub that fails stands in for a missing
+# dependency and must never be called).
+mkdir rr-bin
+printf '#!/bin/sh\necho "$@" >> "%s/rr-calls"\nexit 127\n' "$testdir" > rr-bin/git
+chmod +x rr-bin/git
+realgit=$(command -v git)
+igit() { GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 "$realgit" -c user.name=t -c user.email=t@t "$@"; }
+mkdir rr-repo
+cd rr-repo
+igit init -q -b main
+out=$(PATH="$testdir/rr-bin:$PATH" "$wyag" rev-parse HEAD 2>&1) || true
+[ "${#out}" -ne 40 ] || { echo "unborn HEAD resolved to a hash: $out"; exit 1; }
+printf 'alpha\n' > notes.txt
+printf 'beta\n' > "a b.txt"
+igit add .
+igit commit --no-gpg-sign -qm c1
+head=$(igit rev-parse HEAD)
+[ "$(PATH="$testdir/rr-bin:$PATH" "$wyag" rev-parse HEAD)" = "$head" ] || { echo "symbolic HEAD did not resolve like git"; exit 1; }
+igit symbolic-ref refs/heads/alias refs/heads/main
+[ "$(PATH="$testdir/rr-bin:$PATH" "$wyag" rev-parse alias)" = "$head" ] || { echo "indirect ref alias did not resolve like git"; exit 1; }
+[ ! -e "$testdir/rr-calls" ] || { echo "ref resolution called an external git"; exit 1; }
+cd "$testdir"
+rm -rf rr-bin rr-repo rr-calls
+
 step "ls-files "
 cd left
 "$wyag" ls-files > ../file1
