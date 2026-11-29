@@ -160,6 +160,30 @@ git rev-parse 8a617  >> ../file2
 cd ..
 cmp file1 file2
 
+step object-find-peels-tags
+cd "$testdir"
+# object_find must peel an annotated tag to the commit or tree it points
+# at; a lightweight tag and an exact-type request come back unchanged.
+mkdir of-repo
+cd of-repo
+git init -q
+printf 'alpha\n' > notes.txt
+printf 'beta\n' > "a b.txt"
+git add .
+git -c user.name=t -c user.email=t@t commit --no-gpg-sign -qm c1
+git tag v1
+git -c user.name=t -c user.email=t@t tag -a -m annotated v2
+[ "$("$wyag" rev-parse --wyag-type commit v1)" = "$(git rev-parse HEAD)" ] || { echo "lightweight tag v1 did not resolve to HEAD"; exit 1; }
+[ "$("$wyag" rev-parse --wyag-type tag v2)" = "$(git rev-parse v2)" ] || { echo "annotated tag v2 asked as tag did not return the tag object"; exit 1; }
+[ "$("$wyag" rev-parse --wyag-type commit v2)" = "$(git rev-parse 'v2^{commit}')" ] || { echo "annotated tag v2 was not peeled to its commit"; exit 1; }
+[ "$("$wyag" rev-parse --wyag-type tree v2)" = "$(git rev-parse 'v2^{tree}')" ] || { echo "annotated tag v2 was not peeled to its tree"; exit 1; }
+if "$wyag" rev-parse --wyag-type commit no-such-ref >/dev/null 2>&1; then
+    echo "unknown reference should have been rejected"
+    exit 1
+fi
+cd "$testdir"
+rm -rf of-repo
+
 step "ls-files "
 cd left
 "$wyag" ls-files > ../file1

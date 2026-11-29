@@ -1,0 +1,43 @@
+tools: git version 2.55.0 | Python 3.14.7 | GNU Make 3.81
+$ git init -q  -> exit 0  stdout=''
+$ git add .  -> exit 0  stdout=''
+$ git commit -qm c1  -> exit 0  stdout=''
+$ git tag v1  -> exit 0  stdout=''
+$ tag -a -m annotated v2  -> exit 0  stdout=''
+$ git add notes.txt  -> exit 0  stdout=''
+$ git rev-parse HEAD  -> exit 0  stdout='4397a87b85fd180f71fbde6f364a0642a35c70a1'
+$ git rev-parse v2  -> exit 0  stdout='cff0038f4807fee7d125fb1a2e92cef4773a31a7'
+$ git rev-parse v2^{commit}  -> exit 0  stdout='4397a87b85fd180f71fbde6f364a0642a35c70a1'
+$ git rev-parse v2^{tree}  -> exit 0  stdout='163cc4a3ec245389f8f3e0300b7b2f3141c812d2'
+expected: HEAD=4397a87b85fd180f71fbde6f364a0642a35c70a1 v2(tag object)=cff0038f4807fee7d125fb1a2e92cef4773a31a7 v2^commit=4397a87b85fd180f71fbde6f364a0642a35c70a1 v2^tree=163cc4a3ec245389f8f3e0300b7b2f3141c812d2
+PASS: fixture sanity: v2 is an annotated tag object pointing at HEAD
+[original] lightweight v1 as commit: args=['--wyag-type', 'commit', 'v1'] want=4397a87b85fd180f71fbde6f364a0642a35c70a1 got='4397a87b85fd180f71fbde6f364a0642a35c70a1' exit=0 -> ok
+[original] annotated v2 as tag: args=['--wyag-type', 'tag', 'v2'] want=cff0038f4807fee7d125fb1a2e92cef4773a31a7 got='cff0038f4807fee7d125fb1a2e92cef4773a31a7' exit=0 -> ok
+[original] annotated v2 as commit: args=['--wyag-type', 'commit', 'v2'] want=4397a87b85fd180f71fbde6f364a0642a35c70a1 got='4397a87b85fd180f71fbde6f364a0642a35c70a1' exit=0 -> ok
+[original] annotated v2 as tree: args=['--wyag-type', 'tree', 'v2'] want=163cc4a3ec245389f8f3e0300b7b2f3141c812d2 got='163cc4a3ec245389f8f3e0300b7b2f3141c812d2' exit=0 -> ok
+PASS: real object_find: lightweight v1 as commit matches git
+PASS: real object_find: annotated v2 as tag matches git
+PASS: real object_find: annotated v2 as commit matches git
+PASS: real object_find: annotated v2 as tree matches git
+$ /Users/Rahul/write-yourself-a-git/wyag rev-parse --wyag-type commit no-such-ref  -> exit 1  stdout=''
+PASS: real object_find: unknown reference is rejected (non-zero exit)
+PASS: exactly one "if obj.fmt == b'tag':" inside object_find (the mutation site)
+PASS: mutant built: "if obj.fmt == b'tag':" -> 'if False:' (temporary copy only)
+[mutant] lightweight v1 as commit: args=['--wyag-type', 'commit', 'v1'] want=4397a87b85fd180f71fbde6f364a0642a35c70a1 got='4397a87b85fd180f71fbde6f364a0642a35c70a1' exit=0 -> ok
+[mutant] annotated v2 as tag: args=['--wyag-type', 'tag', 'v2'] want=cff0038f4807fee7d125fb1a2e92cef4773a31a7 got='cff0038f4807fee7d125fb1a2e92cef4773a31a7' exit=0 -> ok
+[mutant] annotated v2 as commit: args=['--wyag-type', 'commit', 'v2'] want=4397a87b85fd180f71fbde6f364a0642a35c70a1 got='None' exit=0 -> MISMATCH
+[mutant] annotated v2 as tree: args=['--wyag-type', 'tree', 'v2'] want=163cc4a3ec245389f8f3e0300b7b2f3141c812d2 got='None' exit=0 -> MISMATCH
+PASS: mutant KILLED by annotated tag -> commit
+PASS: mutant KILLED by annotated tag -> tree
+PASS: mutant still passes the cases that never reach the tag branch (regression is focused)
+$ ./wyag-tests.sh [cwd=/Users/Rahul/write-yourself-a-git] -> exit 0
+PASS: native suite exits 0 on the real code
+PASS: native suite ran the 'object-find-peels-tags' step
+$ ./wyag-tests.sh [cwd=/var/folders/p3/4xj9x1bd1qj3fsn0cns7crs40000gp/T/tmpmnulstcb/mutant] (mutant) -> exit 1; last step started: 'object-find-peels-tags'
+PASS: native suite FAILS on the mutant
+PASS: the mutant survived every earlier step and is stopped by the new step
+PASS: regression cases executed on both versions (8 runs; zero-case run rejected)
+PASS: temporary directory was cleaned up
+PASS: checks left the repository tree unchanged (mutant never touched it)
+PASS: at least 2 assertions executed
+OK: 19 assertions passed

@@ -2468,6 +2468,13 @@ steps, since tags themselves can be tagged)
               return None
 #+END_SRC
 
+*Regression note.* Following an annotated tag is the condition that
+turns =wyag rev-parse --wyag-type commit v2= into the commit behind the
+tag.  The =object-find-peels-tags= step in =wyag-tests.sh= pins it down by
+comparing the result with =git rev-parse v2^{commit}= and =v2^{tree}=.
+A lightweight tag, or a request for the exact type, never reaches that
+branch, so those cases stay outside the condition under test.
+
 With the new =object_find()=, the CLI wyag becomes a bit more usable.  You can now do things like:
 
 #+begin_example
