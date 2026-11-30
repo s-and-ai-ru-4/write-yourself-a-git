@@ -1,0 +1,47 @@
+{
+  "task": "R21-T055",
+  "item": "tree_to_dict",
+  "tool_versions": {
+    "python": "3.14.7",
+    "git": "git version 2.55.0",
+    "emacs": "GNU Emacs 31.1"
+  },
+  "results": [
+    {
+      "case": "native_wyag_tests",
+      "command": "./wyag-tests.sh",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "case": "tree_to_dict_unborn_head_fails",
+      "ref": "HEAD",
+      "expected": "Exception",
+      "actual": "TypeError",
+      "passed": true
+    },
+    {
+      "case": "documented_usage_example",
+      "tree_to_dict": {
+        "notes.txt": "4a58007052a65fbc2fc3f910f2855f45a4058e74",
+        "space file.txt": "65b2df87f7df3aeedef04be96703e55ac19c2cfb"
+      },
+      "expected_tree": {
+        "notes.txt": "4a58007052a65fbc2fc3f910f2855f45a4058e74",
+        "space file.txt": "65b2df87f7df3aeedef04be96703e55ac19c2cfb"
+      },
+      "status_exit_code": 0,
+      "status_output": [
+        "On branch master.",
+        "Changes to be committed:",
+        "  modified: notes.txt",
+        "",
+        "Changes not staged for commit:",
+        "  modified: space file.txt",
+        "",
+        "Untracked files:"
+      ],
+      "passed": true
+    }
+  ]
+}

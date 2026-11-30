@@ -3212,6 +3212,7 @@ sorry about that :)
 
 #+begin_src python :tangle libwyag.py
   def tree_to_dict(repo, ref, prefix=""):
+      """Recursively flatten tree `ref` into `{path: blob_sha}`."""
       ret = dict()
       tree_sha = object_find(repo, ref, fmt=b"tree")
       tree = object_read(repo, tree_sha)
@@ -3233,6 +3234,34 @@ sorry about that :)
               ret[full_path] = leaf.sha
       return ret
 #+end_src
+
+For example, given a repository with =notes.txt= (="alpha\n"=) and
+=space file.txt= committed at =HEAD=, followed by a staged change to
+=notes.txt= and an unstaged change to =space file.txt=:
+
+#+begin_src shell
+  git init demo && cd demo
+  printf 'alpha\n' > notes.txt
+  printf 'beta\n' > "space file.txt"
+  git add notes.txt "space file.txt" && git commit -m "init"
+  printf 'alpha\nstaged\n' > notes.txt && git add notes.txt
+  printf 'beta\nunstaged\n' > "space file.txt"
+  wyag status
+#+end_src
+
+=tree_to_dict(repo, "HEAD")= returns ={'notes.txt': '<sha>', 'space file.txt': '<sha>'}=
+matching =git ls-tree -r HEAD=, and =wyag status= prints:
+
+#+begin_example
+  On branch master.
+  Changes to be committed:
+    modified: notes.txt
+
+  Changes not staged for commit:
+    modified: space file.txt
+
+  Untracked files:
+#+end_example
 
 And the command itself:
 

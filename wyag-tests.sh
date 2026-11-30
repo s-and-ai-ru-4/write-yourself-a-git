@@ -168,6 +168,29 @@ git ls-files > ../file2
 cd ..
 cmp file1 file2
 
+step "status / tree_to_dict usage example"
+mkdir status_demo
+cd status_demo
+git init > /dev/null
+printf 'alpha\n' > notes.txt
+printf 'beta\n' > "space file.txt"
+git add notes.txt "space file.txt"
+GIT_AUTHOR_DATE="2010-01-01 01:02:03 +0100" \
+               GIT_AUTHOR_NAME="wyag-tests.sh" \
+               GIT_AUTHOR_EMAIL="wyag@example.com" \
+               GIT_COMMITTER_DATE="2010-01-01 01:02:03 +0100" \
+               GIT_COMMITTER_NAME="wyag-tests.sh" \
+               GIT_COMMITTER_EMAIL="wyag@example.com" \
+               git commit --no-gpg-sign -m "init" > /dev/null
+printf 'alpha\nstaged\n' > notes.txt
+git add notes.txt
+printf 'beta\nunstaged\n' > "space file.txt"
+"$wyag" status > ../file1
+grep -q "^  modified: notes.txt$" ../file1
+grep -q "^  modified: space file.txt$" ../file1
+cd ..
+rm -rf status_demo
+
 gitignore_prepare() {
     mkdir -p a/b/c/
     echo "!*.txt" > a/b/c/.gitignore
