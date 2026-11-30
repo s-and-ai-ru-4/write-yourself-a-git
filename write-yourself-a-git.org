@@ -530,6 +530,7 @@ create if doesn't already exist) and create the *git directory* inside
       if os.path.exists(repo.worktree):
           if not os.path.isdir(repo.worktree):
               raise Exception (f"{path} is not a directory!")
+          # Keep this as a conjunction: reject only an existing, non-empty gitdir.
           if os.path.exists(repo.gitdir) and os.listdir(repo.gitdir):
               raise Exception (f"{path} is not empty!")
       else:

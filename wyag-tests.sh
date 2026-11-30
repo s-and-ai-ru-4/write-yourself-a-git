@@ -200,3 +200,18 @@ cmp file1 file2
 step THIS WAS A TRIUMPH
 step "I'M MAKING A NOTE HERE"
 step "HUGE SUCCESS"
+
+step "repo_create non-empty gitdir regression"
+mkdir -p regression-repo/.git
+printf 'keep me\n' > regression-repo/.git/sentinel
+printf 'unrelated\n' > regression-repo/notes.txt
+before=$(find regression-repo -type f | sort)
+if "$wyag" init regression-repo > regression.out 2> regression.err; then
+    echo "repo_create accepted a non-empty .git directory" >&2
+    exit 1
+fi
+grep -q "not empty" regression.err
+test "$(cat regression-repo/.git/sentinel)" = "keep me"
+test "$(cat regression-repo/notes.txt)" = "unrelated"
+after=$(find regression-repo -type f | sort)
+test "$before" = "$after"
