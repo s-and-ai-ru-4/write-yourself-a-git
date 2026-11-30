@@ -2490,6 +2490,13 @@ solving references.  For the purpose of further testing the "follow"
 feature of =object_find=, we'll add an optional =wyag-type= argument
 to its interface.
 
+When omitted, =wyag rev-parse= follows the named reference to the
+resolved object.  When supplied, =--wyag-type= restricts the lookup to
+one of =blob=, =commit=, =tag=, or =tree=.  The command bridge converts
+the selected type to the byte-string form used by the object reader;
+argparse rejects unsupported type names before repository state is
+read.
+
 #+BEGIN_SRC python :tangle libwyag.py
   argsp = argsubparsers.add_parser(
       "rev-parse",
@@ -2510,6 +2517,7 @@ The bridge does all the job:
 
 #+BEGIN_SRC python :tangle libwyag.py
   def cmd_rev_parse(args):
+      # object_find expects the byte-string type used by object readers.
       if args.type:
           fmt = args.type.encode()
       else:

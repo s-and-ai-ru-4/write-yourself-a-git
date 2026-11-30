@@ -200,3 +200,19 @@ cmp file1 file2
 step THIS WAS A TRIUMPH
 step "I'M MAKING A NOTE HERE"
 step "HUGE SUCCESS"
+
+step "rev-parse type-filter contract"
+(cd left && "$wyag" rev-parse HEAD) > file1
+(cd right && git rev-parse HEAD) > file2
+cmp --quiet file1 file2
+(cd left && "$wyag" rev-parse --wyag-type commit HEAD) > file1
+(cd right && git rev-parse HEAD) > file2
+cmp --quiet file1 file2
+(cd left && "$wyag" rev-parse --wyag-type tree HEAD) > file1
+(cd right && git rev-parse 'HEAD^{tree}') > file2
+cmp --quiet file1 file2
+if (cd left && "$wyag" rev-parse --wyag-type invalid HEAD) > invalid.out 2> invalid.err; then
+    echo "rev-parse accepted an unsupported type" >&2
+    exit 1
+fi
+grep -q "invalid choice" invalid.err
