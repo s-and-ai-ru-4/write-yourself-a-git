@@ -1,0 +1,28 @@
+{
+  "identity_success": {
+    "user.name": "wyag identity test",
+    "user.email": "wyag-identity@example.com",
+    "expected": "wyag identity test <wyag-identity@example.com>"
+  },
+  "identity_edge_cases": [
+    {
+      "config": "[user]\nname = incomplete identity\n",
+      "expected": null
+    },
+    {
+      "config": "",
+      "expected": null
+    }
+  ],
+  "stubbed_commands": [
+    "git",
+    "git-config"
+  ],
+  "fixture": {
+    "notes.txt": "alpha\n",
+    "second file.txt": "before\n",
+    "staged_notes.txt": "alpha staged\n",
+    "unstaged_second_file.txt": "after\n"
+  },
+  "normalization": "Commit author/committer timestamps and timezone are ignored; identity, tree, parent, message, index entries, and refs are compared."
+}

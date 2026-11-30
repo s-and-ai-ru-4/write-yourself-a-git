@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 set -e
+export GIT_CONFIG_GLOBAL=/dev/null
+export GIT_CONFIG_NOSYSTEM=1
+unset GIT_CONFIG_COUNT GIT_CONFIG_PARAMETERS
+while IFS= read -r config_key; do unset "$config_key"; done < <(compgen -A variable GIT_CONFIG_KEY_)
+while IFS= read -r config_value; do unset "$config_value"; done < <(compgen -A variable GIT_CONFIG_VALUE_)
 
 function step() {
     pos=$(caller)
@@ -8,13 +13,9 @@ function step() {
 
 wyag=$(realpath ./wyag)
 
-testdir=/tmp/wyag-tests
-if [[ -e $testdir ]]; then
-    rm -rf $testdir/*
-else
-    mkdir $testdir
-fi
-cd $testdir
+testdir=$(mktemp -d "${TMPDIR:-/tmp}/wyag-tests.XXXXXX")
+trap 'rm -rf -- "$testdir"' EXIT
+cd "$testdir"
 step "working on $(pwd)"
 
 step Create repos
@@ -167,6 +168,70 @@ cd ../right
 git ls-files > ../file2
 cd ..
 cmp file1 file2
+
+step "gitconfig user identity"
+identity_test="$testdir/gitconfig-user-get"
+identity_home="$identity_test/home"
+identity_xdg="$identity_test/xdg"
+identity_stubs="$identity_test/stubs"
+identity_stub_log="$identity_test/stubbed-commands.log"
+mkdir -p "$identity_home" "$identity_xdg/git" "$identity_stubs"
+cat > "$identity_stubs/git" <<'EOF'
+#!/bin/sh
+printf 'git %s\n' "$*" >> "$STUB_LOG"
+exit 97
+EOF
+cat > "$identity_stubs/git-config" <<'EOF'
+#!/bin/sh
+printf 'git-config %s\n' "$*" >> "$STUB_LOG"
+exit 97
+EOF
+chmod +x "$identity_stubs/git" "$identity_stubs/git-config"
+printf '[user]\nname = wyag identity test\nemail = wyag-identity@example.com\n' \
+    > "$identity_xdg/git/config"
+(
+    cd "$identity_test"
+    HOME="$identity_home" \
+    XDG_CONFIG_HOME="$identity_xdg" \
+    STUB_LOG="$identity_stub_log" \
+    PATH="$identity_stubs:$PATH" \
+    python3 - "$wyag" <<'PY'
+import importlib.util
+import os
+import pathlib
+import sys
+
+wyag_path = pathlib.Path(sys.argv[1])
+spec = importlib.util.spec_from_file_location("libwyag", wyag_path.parent / "libwyag.py")
+libwyag = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(libwyag)
+
+expected = "wyag identity test <wyag-identity@example.com>"
+actual = libwyag.gitconfig_user_get(libwyag.gitconfig_read())
+if actual != expected:
+    raise AssertionError(f"configured identity: expected {expected!r}, got {actual!r}")
+print(f"PASS: configured identity expected={expected!r} actual={actual!r}")
+
+config_path = pathlib.Path(os.environ["XDG_CONFIG_HOME"]) / "git" / "config"
+config_path.write_text("[user]\nname = incomplete identity\n", encoding="utf-8")
+actual = libwyag.gitconfig_user_get(libwyag.gitconfig_read())
+if actual is not None:
+    raise AssertionError(f"missing email: expected None, got {actual!r}")
+print(f"PASS: missing email expected=None actual={actual!r}")
+
+config_path.write_text("", encoding="utf-8")
+actual = libwyag.gitconfig_user_get(libwyag.gitconfig_read())
+if actual is not None:
+    raise AssertionError(f"missing user section: expected None, got {actual!r}")
+print(f"PASS: missing user section expected=None actual={actual!r}")
+PY
+)
+if [[ -e "$identity_stub_log" ]]; then
+    echo "Expected no external git or git-config command calls" >&2
+    cat "$identity_stub_log" >&2
+    exit 1
+fi
+echo "PASS: stubbed git and git-config commands were not invoked"
 
 gitignore_prepare() {
     mkdir -p a/b/c/

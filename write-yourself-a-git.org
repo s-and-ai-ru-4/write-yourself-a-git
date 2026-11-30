@@ -3662,6 +3662,10 @@ And just a simple function to grab, and format, the user identity:
       return None
 #+end_src
 
+The identity is available only when both =user.name= and =user.email=
+are configured.  If the section or either setting is missing, this
+function returns =None= instead of constructing a partial identity.
+
 Now for the interesting part.  We first need to build a tree from the
 index.  This isn't hard, but notice that while the index is flat (it
 stores full paths for the whole worktree), a tree is a recursive
