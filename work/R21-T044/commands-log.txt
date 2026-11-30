@@ -1,0 +1,61 @@
+$ ['/Library/Frameworks/Python.framework/Versions/3.14/bin/python3', '-c', "import sys; sys.path.insert(0, '/Users/dhananjai/write-yourself-a-git'); import libwyag; libwyag.main(sys.argv[1:])", 'init', '/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpk3hhhq8n/wy']  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpk3hhhq8n)
+exit=0
+
+$ ['git', 'init', '-q', '/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpk3hhhq8n/ref']  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpk3hhhq8n)
+exit=0
+
+$ ['/Library/Frameworks/Python.framework/Versions/3.14/bin/python3', '-c', "import sys; sys.path.insert(0, '/Users/dhananjai/write-yourself-a-git'); import libwyag; libwyag.main(sys.argv[1:])", 'add', 'my file.txt', 'a*b.txt']  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpk3hhhq8n/wy)
+exit=0
+
+$ ['git', 'ls-files', '--stage']  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpk3hhhq8n/wy)
+exit=0
+100644 babcbcdd108e41f29ea3c3c60354eebc6cf64ad5 0	a*b.txt
+100644 65b2df87f7df3aeedef04be96703e55ac19c2cfb 0	my file.txt
+
+$ ['git', '--literal-pathspecs', 'add', '--', 'my file.txt', 'a*b.txt']  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpk3hhhq8n/ref)
+exit=0
+
+$ ['git', 'ls-files', '--stage']  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpk3hhhq8n/ref)
+exit=0
+100644 babcbcdd108e41f29ea3c3c60354eebc6cf64ad5 0	a*b.txt
+100644 65b2df87f7df3aeedef04be96703e55ac19c2cfb 0	my file.txt
+
+$ ['/Library/Frameworks/Python.framework/Versions/3.14/bin/python3', '-c', "import sys; sys.path.insert(0, '/Users/dhananjai/write-yourself-a-git'); import libwyag; libwyag.main(sys.argv[1:])", 'add', 'does not exist.txt']  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpk3hhhq8n/wy)
+exit=1
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys; sys.path.insert(0, '/Users/dhananjai/write-yourself-a-git'); import libwyag; libwyag.main(sys.argv[1:])
+                                                                                             ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/dhananjai/write-yourself-a-git/libwyag.py", line 52, in main
+    case "add"          : cmd_add(args)
+                          ~~~~~~~^^^^^^
+  File "/Users/dhananjai/write-yourself-a-git/libwyag.py", line 1385, in cmd_add
+    add(repo, args.path)     # Paths arrive as argv items; the shell expands wildcards before this runs, so no glob happens here.
+    ~~~^^^^^^^^^^^^^^^^^
+  File "/Users/dhananjai/write-yourself-a-git/libwyag.py", line 1400, in add
+    raise Exception(f"Not a file, or outside the worktree: {paths}")
+Exception: Not a file, or outside the worktree: ['does not exist.txt']
+
+$ ['git', 'ls-files', '--stage']  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpk3hhhq8n/wy)
+exit=0
+100644 babcbcdd108e41f29ea3c3c60354eebc6cf64ad5 0	a*b.txt
+100644 65b2df87f7df3aeedef04be96703e55ac19c2cfb 0	my file.txt
+
+$ ['/Library/Frameworks/Python.framework/Versions/3.14/bin/python3', '-c', "import sys; sys.path.insert(0, '/Users/dhananjai/write-yourself-a-git'); import libwyag; libwyag.main(sys.argv[1:])", 'add', '/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpk3hhhq8n/outside/stray.txt']  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpk3hhhq8n/wy)
+exit=1
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys; sys.path.insert(0, '/Users/dhananjai/write-yourself-a-git'); import libwyag; libwyag.main(sys.argv[1:])
+                                                                                             ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/dhananjai/write-yourself-a-git/libwyag.py", line 52, in main
+    case "add"          : cmd_add(args)
+                          ~~~~~~~^^^^^^
+  File "/Users/dhananjai/write-yourself-a-git/libwyag.py", line 1385, in cmd_add
+    add(repo, args.path)     # Paths arrive as argv items; the shell expands wildcards before this runs, so no glob happens here.
+    ~~~^^^^^^^^^^^^^^^^^
+  File "/Users/dhananjai/write-yourself-a-git/libwyag.py", line 1390, in add
+    rm (repo, paths, delete=False, skip_missing=True)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dhananjai/write-yourself-a-git/libwyag.py", line 1347, in rm
+    raise Exception(f"Cannot remove paths outside of worktree: {paths}")
+Exception: Cannot remove paths outside of worktree: ['/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpk3hhhq8n/outside/stray.txt']
