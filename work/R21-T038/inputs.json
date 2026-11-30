@@ -1,0 +1,26 @@
+{
+  "fixture": {
+    "notes.txt": "alpha\n",
+    "second file.txt": "before\n",
+    "nested/inside.txt": "nested tree leaf\n"
+  },
+  "staged_change": {
+    "notes.txt": "alpha staged\n"
+  },
+  "unstaged_change": {
+    "second file.txt": "after\n"
+  },
+  "failure_invocation": [
+    "wyag",
+    "checkout",
+    "HEAD",
+    "../not-empty"
+  ],
+  "corrected_invocation": [
+    "wyag",
+    "checkout",
+    "HEAD",
+    "../fresh-output"
+  ],
+  "expected_failure": "nonempty destination is rejected before writing"
+}

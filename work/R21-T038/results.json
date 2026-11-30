@@ -1,0 +1,569 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "argv": [
+        "make",
+        "program"
+      ],
+      "cwd": "$REPO",
+      "exit_status": 0,
+      "stdout": "make: Nothing to be done for `program'.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "make",
+        "test"
+      ],
+      "cwd": "$REPO",
+      "exit_status": 0,
+      "stdout": "./wyag-tests.sh\n19 ./wyag-tests.sh working on $TMP/wyag-tests.gqVOPt\n21 ./wyag-tests.sh Create repos\n25 ./wyag-tests.sh status\n32 ./wyag-tests.sh hash-object\n38 ./wyag-tests.sh hash-object -w\n47 ./wyag-tests.sh cat-file\n55 ./wyag-tests.sh cat-file with long hash\n63 ./wyag-tests.sh Create commit (git only, nothing is tested)\n87 ./wyag-tests.sh cat-file on commit object without indirection\n95 ./wyag-tests.sh cat-file on tree object redirected from commit\n103 ./wyag-tests.sh Add some directories and commits (git only, nothing is tested)\n132 ./wyag-tests.sh ls-tree\n140 ./wyag-tests.sh checkout\n151 ./wyag-tests.sh rev-parse\n164 ./wyag-tests.sh ls-files\n180 ./wyag-tests.sh gitignore\n201 ./wyag-tests.sh THIS WAS A TRIUMPH\n202 ./wyag-tests.sh I'M MAKING A NOTE HERE\n203 ./wyag-tests.sh HUGE SUCCESS\n",
+      "stderr": "hint: Using 'master' as the name for the initial branch. This default branch name\nhint: will change to \"main\" in Git 3.0. To configure the initial branch name\nhint: to use in all of your new repositories, which will suppress this warning,\nhint: call:\nhint:\nhint: \tgit config --global init.defaultBranch <name>\nhint:\nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint:\nhint: \tgit branch -m <name>\nhint:\nhint: Disable this message with \"git config set advice.defaultBranchName false\"\nUpdated 3 paths from the index\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T038-repo-jnj4wvis/repo",
+        "init",
+        "--quiet"
+      ],
+      "cwd": "$TMP/R21-T038-repo-jnj4wvis/repo",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T038-repo-jnj4wvis/repo",
+        "config",
+        "user.name",
+        "R21-T038 Test"
+      ],
+      "cwd": "$TMP/R21-T038-repo-jnj4wvis/repo",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T038-repo-jnj4wvis/repo",
+        "config",
+        "user.email",
+        "r21-t038@example.invalid"
+      ],
+      "cwd": "$TMP/R21-T038-repo-jnj4wvis/repo",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T038-repo-jnj4wvis/repo",
+        "add",
+        "--",
+        "."
+      ],
+      "cwd": "$TMP/R21-T038-repo-jnj4wvis/repo",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T038-repo-jnj4wvis/repo",
+        "commit",
+        "--quiet",
+        "--no-gpg-sign",
+        "-m",
+        "checkout fixture"
+      ],
+      "cwd": "$TMP/R21-T038-repo-jnj4wvis/repo",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T038-repo-jnj4wvis/repo",
+        "add",
+        "--",
+        "notes.txt"
+      ],
+      "cwd": "$TMP/R21-T038-repo-jnj4wvis/repo",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T038-repo-jnj4wvis/repo",
+        "status",
+        "--porcelain=v1",
+        "-z"
+      ],
+      "cwd": "$TMP/R21-T038-repo-jnj4wvis/repo",
+      "exit_status": 0,
+      "stdout": "M  notes.txt\u0000 M second file.txt\u0000",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T038-repo-jnj4wvis/repo",
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "cwd": "$TMP/R21-T038-repo-jnj4wvis/repo",
+      "exit_status": 0,
+      "stdout": "100644 bf10ccec3e17fca684e6f0ad900204e14139bfb6 0\tnested/inside.txt\u0000100644 cf48de137b40d007a3ca7d6f5ed070ef2657e8d7 0\tnotes.txt\u0000100644 90be1f3056c4f471f977a28497b8d4b392c55a02 0\tsecond file.txt\u0000",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T038-repo-jnj4wvis/repo",
+        "show-ref",
+        "--head"
+      ],
+      "cwd": "$TMP/R21-T038-repo-jnj4wvis/repo",
+      "exit_status": 0,
+      "stdout": "10256bac0163466ca0970732ad79eab58d4e7d84 HEAD\n10256bac0163466ca0970732ad79eab58d4e7d84 refs/heads/master\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T038-repo-jnj4wvis/repo",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "$TMP/R21-T038-repo-jnj4wvis/repo",
+      "exit_status": 0,
+      "stdout": "10256bac0163466ca0970732ad79eab58d4e7d84\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T038-repo-jnj4wvis/repo",
+        "ls-tree",
+        "-r",
+        "-z",
+        "HEAD"
+      ],
+      "cwd": "$TMP/R21-T038-repo-jnj4wvis/repo",
+      "exit_status": 0,
+      "stdout": "100644 blob bf10ccec3e17fca684e6f0ad900204e14139bfb6\tnested/inside.txt\u0000100644 blob 4a58007052a65fbc2fc3f910f2855f45a4058e74\tnotes.txt\u0000100644 blob 90be1f3056c4f471f977a28497b8d4b392c55a02\tsecond file.txt\u0000",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "$REPO/wyag",
+        "checkout",
+        "HEAD",
+        "../not-empty"
+      ],
+      "cwd": "$TMP/R21-T038-repo-jnj4wvis/repo",
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "wyag checkout: destination is not empty: '$TMP/R21-T038-repo-jnj4wvis/not-empty'; choose an empty directory or move its contents first\n"
+    },
+    {
+      "argv": [
+        "$REPO/wyag",
+        "checkout",
+        "HEAD",
+        "../fresh-output"
+      ],
+      "cwd": "$TMP/R21-T038-repo-jnj4wvis/repo",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "hash-object",
+        "$TMP/R21-T038-repo-jnj4wvis/fresh-output/nested/inside.txt"
+      ],
+      "cwd": "$TMP/R21-T038-repo-jnj4wvis/repo",
+      "exit_status": 0,
+      "stdout": "bf10ccec3e17fca684e6f0ad900204e14139bfb6\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "hash-object",
+        "$TMP/R21-T038-repo-jnj4wvis/fresh-output/notes.txt"
+      ],
+      "cwd": "$TMP/R21-T038-repo-jnj4wvis/repo",
+      "exit_status": 0,
+      "stdout": "4a58007052a65fbc2fc3f910f2855f45a4058e74\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "hash-object",
+        "$TMP/R21-T038-repo-jnj4wvis/fresh-output/second file.txt"
+      ],
+      "cwd": "$TMP/R21-T038-repo-jnj4wvis/repo",
+      "exit_status": 0,
+      "stdout": "90be1f3056c4f471f977a28497b8d4b392c55a02\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T038-repo-jnj4wvis/repo",
+        "status",
+        "--porcelain=v1",
+        "-z"
+      ],
+      "cwd": "$TMP/R21-T038-repo-jnj4wvis/repo",
+      "exit_status": 0,
+      "stdout": "M  notes.txt\u0000 M second file.txt\u0000",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T038-repo-jnj4wvis/repo",
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "cwd": "$TMP/R21-T038-repo-jnj4wvis/repo",
+      "exit_status": 0,
+      "stdout": "100644 bf10ccec3e17fca684e6f0ad900204e14139bfb6 0\tnested/inside.txt\u0000100644 cf48de137b40d007a3ca7d6f5ed070ef2657e8d7 0\tnotes.txt\u0000100644 90be1f3056c4f471f977a28497b8d4b392c55a02 0\tsecond file.txt\u0000",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T038-repo-jnj4wvis/repo",
+        "show-ref",
+        "--head"
+      ],
+      "cwd": "$TMP/R21-T038-repo-jnj4wvis/repo",
+      "exit_status": 0,
+      "stdout": "10256bac0163466ca0970732ad79eab58d4e7d84 HEAD\n10256bac0163466ca0970732ad79eab58d4e7d84 refs/heads/master\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T038-repo-jnj4wvis/repo",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "$TMP/R21-T038-repo-jnj4wvis/repo",
+      "exit_status": 0,
+      "stdout": "10256bac0163466ca0970732ad79eab58d4e7d84\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T038-repo-jnj4wvis/repo",
+        "ls-tree",
+        "-r",
+        "-z",
+        "HEAD"
+      ],
+      "cwd": "$TMP/R21-T038-repo-jnj4wvis/repo",
+      "exit_status": 0,
+      "stdout": "100644 blob bf10ccec3e17fca684e6f0ad900204e14139bfb6\tnested/inside.txt\u0000100644 blob 4a58007052a65fbc2fc3f910f2855f45a4058e74\tnotes.txt\u0000100644 blob 90be1f3056c4f471f977a28497b8d4b392c55a02\tsecond file.txt\u0000",
+      "stderr": ""
+    }
+  ],
+  "native_test_names": [
+    "working on $TMP/wyag-tests.gqVOPt",
+    "Create repos",
+    "status",
+    "hash-object",
+    "hash-object -w",
+    "cat-file",
+    "cat-file with long hash",
+    "Create commit (git only, nothing is tested)",
+    "cat-file on commit object without indirection",
+    "cat-file on tree object redirected from commit",
+    "Add some directories and commits (git only, nothing is tested)",
+    "ls-tree",
+    "checkout",
+    "rev-parse",
+    "ls-files",
+    "gitignore",
+    "THIS WAS A TRIUMPH",
+    "I'M MAKING A NOTE HERE",
+    "HUGE SUCCESS"
+  ],
+  "cases": [
+    {
+      "name": "make program exit status",
+      "passed": true,
+      "edge_state": false,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "make test exit status",
+      "passed": true,
+      "edge_state": false,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "native test cases executed",
+      "passed": true,
+      "edge_state": false,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "temporary Git repository initialized",
+      "passed": true,
+      "edge_state": false,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "baseline commit created",
+      "passed": true,
+      "edge_state": false,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "notes change staged",
+      "passed": true,
+      "edge_state": false,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "staged and unstaged fixture state",
+      "passed": true,
+      "edge_state": false,
+      "expected": {
+        "notes.txt": "M ",
+        "second file.txt": " M"
+      },
+      "actual": {
+        "notes.txt": "M ",
+        "second file.txt": " M"
+      }
+    },
+    {
+      "name": "nonempty destination exits with failure",
+      "passed": true,
+      "edge_state": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "nonempty destination diagnostic explains recovery",
+      "passed": true,
+      "edge_state": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "failed checkout preserves destination contents",
+      "passed": true,
+      "edge_state": false,
+      "expected": {
+        "exists": true,
+        "kind": "directory",
+        "files": {
+          "keep.txt": "keep me\n"
+        }
+      },
+      "actual": {
+        "exists": true,
+        "kind": "directory",
+        "files": {
+          "keep.txt": "keep me\n"
+        }
+      }
+    },
+    {
+      "name": "corrected checkout succeeds",
+      "passed": true,
+      "edge_state": false,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "corrected checkout restores committed tree",
+      "passed": true,
+      "edge_state": false,
+      "expected": {
+        "nested/inside.txt": "bf10ccec3e17fca684e6f0ad900204e14139bfb6",
+        "notes.txt": "4a58007052a65fbc2fc3f910f2855f45a4058e74",
+        "second file.txt": "90be1f3056c4f471f977a28497b8d4b392c55a02"
+      },
+      "actual": {
+        "nested/inside.txt": "bf10ccec3e17fca684e6f0ad900204e14139bfb6",
+        "notes.txt": "4a58007052a65fbc2fc3f910f2855f45a4058e74",
+        "second file.txt": "90be1f3056c4f471f977a28497b8d4b392c55a02"
+      }
+    },
+    {
+      "name": "checkout file contents match committed state",
+      "passed": true,
+      "edge_state": false,
+      "expected": {
+        "notes.txt": "alpha\n",
+        "second file.txt": "before\n",
+        "nested/inside.txt": "nested tree leaf\n"
+      },
+      "actual": {
+        "nested/inside.txt": "nested tree leaf\n",
+        "notes.txt": "alpha\n",
+        "second file.txt": "before\n"
+      }
+    },
+    {
+      "name": "repository status unchanged",
+      "passed": true,
+      "edge_state": false,
+      "expected": {
+        "notes.txt": "M ",
+        "second file.txt": " M"
+      },
+      "actual": {
+        "notes.txt": "M ",
+        "second file.txt": " M"
+      }
+    },
+    {
+      "name": "index unchanged",
+      "passed": true,
+      "edge_state": false,
+      "expected": {
+        "nested/inside.txt": [
+          "100644",
+          "bf10ccec3e17fca684e6f0ad900204e14139bfb6",
+          "0"
+        ],
+        "notes.txt": [
+          "100644",
+          "cf48de137b40d007a3ca7d6f5ed070ef2657e8d7",
+          "0"
+        ],
+        "second file.txt": [
+          "100644",
+          "90be1f3056c4f471f977a28497b8d4b392c55a02",
+          "0"
+        ]
+      },
+      "actual": {
+        "nested/inside.txt": [
+          "100644",
+          "bf10ccec3e17fca684e6f0ad900204e14139bfb6",
+          "0"
+        ],
+        "notes.txt": [
+          "100644",
+          "cf48de137b40d007a3ca7d6f5ed070ef2657e8d7",
+          "0"
+        ],
+        "second file.txt": [
+          "100644",
+          "90be1f3056c4f471f977a28497b8d4b392c55a02",
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "refs unchanged",
+      "passed": true,
+      "edge_state": false,
+      "expected": "10256bac0163466ca0970732ad79eab58d4e7d84 HEAD\n10256bac0163466ca0970732ad79eab58d4e7d84 refs/heads/master\n",
+      "actual": "10256bac0163466ca0970732ad79eab58d4e7d84 HEAD\n10256bac0163466ca0970732ad79eab58d4e7d84 refs/heads/master\n"
+    },
+    {
+      "name": "HEAD unchanged",
+      "passed": true,
+      "edge_state": false,
+      "expected": "10256bac0163466ca0970732ad79eab58d4e7d84\n",
+      "actual": "10256bac0163466ca0970732ad79eab58d4e7d84\n"
+    },
+    {
+      "name": "source worktree unchanged",
+      "passed": true,
+      "edge_state": false,
+      "expected": {
+        "notes.txt": "alpha staged\n",
+        "second file.txt": "after\n",
+        "nested/inside.txt": "nested tree leaf\n"
+      },
+      "actual": {
+        "notes.txt": "alpha staged\n",
+        "second file.txt": "after\n",
+        "nested/inside.txt": "nested tree leaf\n"
+      }
+    },
+    {
+      "name": "committed tree remains unchanged",
+      "passed": true,
+      "edge_state": false,
+      "expected": {
+        "nested/inside.txt": "bf10ccec3e17fca684e6f0ad900204e14139bfb6",
+        "notes.txt": "4a58007052a65fbc2fc3f910f2855f45a4058e74",
+        "second file.txt": "90be1f3056c4f471f977a28497b8d4b392c55a02"
+      },
+      "actual": {
+        "nested/inside.txt": "bf10ccec3e17fca684e6f0ad900204e14139bfb6",
+        "notes.txt": "4a58007052a65fbc2fc3f910f2855f45a4058e74",
+        "second file.txt": "90be1f3056c4f471f977a28497b8d4b392c55a02"
+      }
+    },
+    {
+      "name": "at least one successful assertion",
+      "passed": true,
+      "edge_state": false,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "at least one documented failure or edge assertion",
+      "passed": true,
+      "edge_state": true,
+      "expected": true,
+      "actual": true
+    }
+  ],
+  "failure_names": [],
+  "assertion_counts": {
+    "total": 21,
+    "passed": 21,
+    "failed": 0
+  }
+}

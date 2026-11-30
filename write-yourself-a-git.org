@@ -1988,15 +1988,6 @@ A wrapper function:
       if obj.fmt == b'commit':
           obj = object_read(repo, obj.kvlm[b'tree'].decode("ascii"))
 
-      # Verify that path is an empty directory
-      if os.path.exists(args.path):
-          if not os.path.isdir(args.path):
-              raise Exception(f"Not a directory {args.path}!")
-          if os.listdir(args.path):
-              raise Exception(f"Not empty {args.path}!")
-      else:
-          os.makedirs(args.path)
-
       tree_checkout(repo, obj, os.path.realpath(args.path))
 #+END_SRC
 
@@ -2004,6 +1995,20 @@ And a function to do the actual work:
 
 #+BEGIN_SRC python :tangle libwyag.py
   def tree_checkout(repo, tree, path):
+      """Write a tree below an absent or empty destination directory."""
+      if os.path.exists(path):
+          if not os.path.isdir(path):
+              raise SystemExit(
+                  f"wyag checkout: destination is not a directory: {path!r}"
+              )
+          if os.listdir(path):
+              raise SystemExit(
+                  f"wyag checkout: destination is not empty: {path!r}; "
+                  "choose an empty directory or move its contents first"
+              )
+      else:
+          os.makedirs(path)
+
       for item in tree.items:
           obj = object_read(repo, item.sha)
           dest = os.path.join(path, item.path)
@@ -2016,6 +2021,17 @@ And a function to do the actual work:
               with open(dest, 'wb') as f:
                   f.write(obj.blobdata)
 #+END_SRC
+
+The checkout destination can be a path that does not exist yet, or an
+empty directory.  If it already contains files, =wyag= stops before
+writing and reports that the destination is not empty.  Move those
+files elsewhere or choose a fresh path, then retry the same commit:
+
+#+BEGIN_EXAMPLE
+$ wyag checkout HEAD existing-output
+wyag checkout: destination is not empty: 'existing-output'; choose an empty directory or move its contents first
+$ wyag checkout HEAD fresh-output
+#+END_EXAMPLE
 
 * Refs, tags and branches
 ** What a ref is, and the show-ref command

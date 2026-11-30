@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 set -e
+export GIT_CONFIG_GLOBAL=/dev/null
+export GIT_CONFIG_NOSYSTEM=1
+unset GIT_CONFIG_COUNT GIT_CONFIG_PARAMETERS
+while IFS= read -r config_key; do unset "$config_key"; done < <(compgen -A variable GIT_CONFIG_KEY_)
+while IFS= read -r config_value; do unset "$config_value"; done < <(compgen -A variable GIT_CONFIG_VALUE_)
 
 function step() {
     pos=$(caller)
@@ -8,13 +13,9 @@ function step() {
 
 wyag=$(realpath ./wyag)
 
-testdir=/tmp/wyag-tests
-if [[ -e $testdir ]]; then
-    rm -rf $testdir/*
-else
-    mkdir $testdir
-fi
-cd $testdir
+testdir=$(mktemp -d "${TMPDIR:-/tmp}/wyag-tests.XXXXXX")
+trap 'rm -rf -- "$testdir"' EXIT
+cd "$testdir"
 step "working on $(pwd)"
 
 step Create repos
