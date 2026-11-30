@@ -1,0 +1,108 @@
+{
+  "task": "R21-T046",
+  "item": "commit_create",
+  "cases": [
+    {
+      "name": "native_wyag_tests_sh",
+      "result": {
+        "args": [
+          "./wyag-tests.sh"
+        ],
+        "returncode": 0,
+        "stdout": "18 ./wyag-tests.sh working on /tmp/wyag-tests\n20 ./wyag-tests.sh Create repos\n24 ./wyag-tests.sh status\n31 ./wyag-tests.sh hash-object\n37 ./wyag-tests.sh hash-object -w\n46 ./wyag-tests.sh cat-file\n54 ./wyag-tests.sh cat-file with long hash\n62 ./wyag-tests.sh Create commit (git only, nothing is tested)\n86 ./wyag-tests.sh cat-file on commit object without indirection\n94 ./wyag-tests.sh cat-file on tree object redirected from commit\n102 ./wyag-tests.sh Add some directories and commits (git only, nothing is tested)\n131 ./wyag-tests.sh ls-tree\n139 ./wyag-tests.sh checkout\n150 ./wyag-tests.sh rev-parse\n163 ./wyag-tests.sh ls-files\n179 ./wyag-tests.sh gitignore\n200 ./wyag-tests.sh commit_create characterization\n222 ./wyag-tests.sh THIS WAS A TRIUMPH\n223 ./wyag-tests.sh I'M MAKING A NOTE HERE\n224 ./wyag-tests.sh HUGE SUCCESS\n",
+        "stderr": "hint: Using 'master' as the name for the initial branch. This default branch name\nhint: will change to \"main\" in Git 3.0. To configure the initial branch name\nhint: to use in all of your new repositories, which will suppress this warning,\nhint: call:\nhint:\nhint: \tgit config --global init.defaultBranch <name>\nhint:\nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint:\nhint: \tgit branch -m <name>\nhint:\nhint: Disable this message with \"git config set advice.defaultBranchName false\"\nUpdated 3 paths from the index\n"
+      },
+      "passed": true
+    },
+    {
+      "name": "commit_create_root_and_child_characterization",
+      "inputs": {
+        "tree": "4585f63fdf931c841c282d78cefee84d9c2975cb",
+        "parent_root": null,
+        "parent_child": "7e46550f5017d34a6c2f3ee9bf5adeee48de4941",
+        "author": "R21-T046 Tester <r21-t046@example.com>",
+        "timestamp": "2026-01-01T00:00:00+00:00"
+      },
+      "expected": {
+        "root_payload": "tree 4585f63fdf931c841c282d78cefee84d9c2975cb\nauthor R21-T046 Tester <r21-t046@example.com> 1767225600 +0530\ncommitter R21-T046 Tester <r21-t046@example.com> 1767225600 +0530\n\nRoot commit message\n",
+        "child_payload": "tree 4585f63fdf931c841c282d78cefee84d9c2975cb\nparent 7e46550f5017d34a6c2f3ee9bf5adeee48de4941\nauthor R21-T046 Tester <r21-t046@example.com> 1767225600 +0530\ncommitter R21-T046 Tester <r21-t046@example.com> 1767225600 +0530\n\nChild commit message\n"
+      },
+      "actual": {
+        "root_commit_sha": "3a86df3e70def5318e77a5d869a1efd427704d6b",
+        "child_commit_sha": "3b4ce8727a282985974fc56f88fd50b40c120628",
+        "git_root_cat": {
+          "args": [
+            "git",
+            "cat-file",
+            "-p",
+            "3a86df3e70def5318e77a5d869a1efd427704d6b"
+          ],
+          "returncode": 0,
+          "stdout": "tree 4585f63fdf931c841c282d78cefee84d9c2975cb\nauthor R21-T046 Tester <r21-t046@example.com> 1767225600 +0530\ncommitter R21-T046 Tester <r21-t046@example.com> 1767225600 +0530\n\nRoot commit message\n",
+          "stderr": ""
+        },
+        "git_child_cat": {
+          "args": [
+            "git",
+            "cat-file",
+            "-p",
+            "3b4ce8727a282985974fc56f88fd50b40c120628"
+          ],
+          "returncode": 0,
+          "stdout": "tree 4585f63fdf931c841c282d78cefee84d9c2975cb\nparent 7e46550f5017d34a6c2f3ee9bf5adeee48de4941\nauthor R21-T046 Tester <r21-t046@example.com> 1767225600 +0530\ncommitter R21-T046 Tester <r21-t046@example.com> 1767225600 +0530\n\nChild commit message\n",
+          "stderr": ""
+        },
+        "git_fsck_returncode": 0
+      },
+      "before_state": {
+        "objects": [
+          "28/c91554fc081401c4df62299b148248bb96f49d",
+          "4a/58007052a65fbc2fc3f910f2855f45a4058e74",
+          "65/b2df87f7df3aeedef04be96703e55ac19c2cfb",
+          "7e/46550f5017d34a6c2f3ee9bf5adeee48de4941",
+          "d8/f02a38c997f96ae9136cc7daefb944830e68da"
+        ],
+        "refs": {
+          "refs/heads/master": "7e46550f5017d34a6c2f3ee9bf5adeee48de4941"
+        },
+        "index_sha256": "067fde6348f21a188fd6babf62b24eb15d5d272a4edc739e81ae0684f9b7e89c"
+      },
+      "after_state": {
+        "objects": [
+          "28/c91554fc081401c4df62299b148248bb96f49d",
+          "3a/86df3e70def5318e77a5d869a1efd427704d6b",
+          "3b/4ce8727a282985974fc56f88fd50b40c120628",
+          "45/85f63fdf931c841c282d78cefee84d9c2975cb",
+          "4a/58007052a65fbc2fc3f910f2855f45a4058e74",
+          "65/b2df87f7df3aeedef04be96703e55ac19c2cfb",
+          "7e/46550f5017d34a6c2f3ee9bf5adeee48de4941",
+          "d8/f02a38c997f96ae9136cc7daefb944830e68da"
+        ],
+        "refs": {
+          "refs/heads/master": "7e46550f5017d34a6c2f3ee9bf5adeee48de4941"
+        },
+        "index_sha256": "c92adbb0562295235683f763aeabcb4233a2992ae7f0631860eb8ec8056e9acd"
+      },
+      "passed": true
+    },
+    {
+      "name": "commit_create_invalid_timestamp_edge_failure",
+      "inputs": {
+        "timestamp": "not-a-datetime"
+      },
+      "expected": {
+        "raises": "AttributeError"
+      },
+      "actual": {
+        "error": "AttributeError: 'str' object has no attribute 'astimezone'"
+      },
+      "passed": true
+    }
+  ],
+  "tool_versions": {
+    "python3": "Python 3.14.7",
+    "git": "git version 2.55.0",
+    "make": "GNU Make 3.81",
+    "emacs": "GNU Emacs 31.1"
+  }
+}

@@ -3854,34 +3854,36 @@ the commit object and updating HEAD will be way easier.  Just remember
 that what this function /does/ is built and store as many tree objects
 as needed to represent the index, and return the root tree's SHA-1.
 
-The function to create a commit object is simple enough, it just takes
-some arguments: the hash of the tree, the hash of the parent commit,
-the author's identity (a string), the timestamp and timezone delta,
-and the message:
-
-# @TODO Explain them!
+The function to create a commit object takes the root tree SHA-1, an
+optional parent commit SHA-1 (=None= for the repository's root commit,
+or a 40-character SHA-1 for subsequent commits), the author's identity
+string, a timezone-aware =datetime= timestamp, and the commit message.
+Making the optional =parent= branch explicit clarifies the distinction
+between an initial root commit (which has no =parent= header in its
+KVLM payload) and a child commit (which records =parent=<sha>=):
 
 #+begin_src python :tangle libwyag.py
   def commit_create(repo, tree, parent, author, timestamp, message):
-  # Note: for the timestamp argument, you must provide a datetime object.
-      commit = GitCommit() # Create the new commit object.
+      # Note: timestamp must be a datetime object so timezone offset can be resolved.
+      commit = GitCommit()
       commit.kvlm[b"tree"] = tree.encode("ascii")
-      if parent:
+
+      # Root commits pass parent=None (no 'parent' header); child commits record their parent SHA-1.
+      has_parent = bool(parent)
+      if has_parent:
           commit.kvlm[b"parent"] = parent.encode("ascii")
 
-      # Trim message and add a trailing \n
-      message = message.strip() + "\n"
-      # Format timezone
+      # Normalize message to end with a single newline and format author/committer identity.
+      normalized_message = message.strip() + "\n"
       offset = int(timestamp.astimezone().utcoffset().total_seconds())
       hours = offset // 3600
       minutes = (offset % 3600) // 60
-      tz = "{}{:02}{:02}".format("+" if offset > 0 else "-", hours, minutes)
+      tz = f"{'+' if offset > 0 else '-'}{hours:02d}{minutes:02d}"
+      identity = f"{author} {int(timestamp.timestamp())} {tz}".encode("utf8")
 
-      author = author + " " + str(int(timestamp.timestamp())) + " " + tz
-
-      commit.kvlm[b"author"] = author.encode("utf8")
-      commit.kvlm[b"committer"] = author.encode("utf8")
-      commit.kvlm[None] = message.encode("utf8")
+      commit.kvlm[b"author"] = identity
+      commit.kvlm[b"committer"] = identity
+      commit.kvlm[None] = normalized_message.encode("utf8")
 
       return object_write(commit, repo)
 #+end_src

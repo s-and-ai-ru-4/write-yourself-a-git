@@ -197,6 +197,28 @@ cmp file1 file2
 
 
 
+step "commit_create characterization"
+cd left
+PYTHONPATH="$(dirname "$wyag")" python3 - <<'PYEOF'
+from datetime import datetime, timezone, timedelta
+import libwyag
+
+repo = libwyag.repo_find()
+index = libwyag.index_read(repo)
+tree_sha = libwyag.tree_from_index(repo, index)
+ts = datetime(2010, 1, 1, 1, 2, 3, tzinfo=timezone(timedelta(hours=1)))
+
+root_sha = libwyag.commit_create(repo, tree_sha, None, "wyag-tests.sh <wyag@example.com>", ts, "Root characterization")
+root_obj = libwyag.object_read(repo, root_sha)
+assert b"parent" not in root_obj.kvlm
+assert root_obj.kvlm[b"tree"] == tree_sha.encode("ascii")
+
+child_sha = libwyag.commit_create(repo, tree_sha, root_sha, "wyag-tests.sh <wyag@example.com>", ts, "Child characterization")
+child_obj = libwyag.object_read(repo, child_sha)
+assert child_obj.kvlm[b"parent"] == root_sha.encode("ascii")
+PYEOF
+cd ..
+
 step THIS WAS A TRIUMPH
 step "I'M MAKING A NOTE HERE"
 step "HUGE SUCCESS"
