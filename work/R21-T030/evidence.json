@@ -1,0 +1,412 @@
+{
+  "task": "R21-T030",
+  "inputs": {
+    "notes.txt": "alpha\\n",
+    "space name.txt": "space\\n",
+    "staged": [
+      "notes.txt",
+      "space name.txt"
+    ],
+    "unstaged": [
+      "notes.txt"
+    ]
+  },
+  "tools": {
+    "Python": "Python 3.12.16",
+    "Git": "git version 2.55.0",
+    "GNU make": "GNU Make 3.81",
+    "Emacs": "GNU Emacs 31.1"
+  },
+  "checks": [
+    {
+      "name": "tangle",
+      "arguments": [
+        "make",
+        "program"
+      ],
+      "cwd": "/Users/vinaykumar/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/write-yourself-a-git",
+      "expected": {
+        "exit_status": 0
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "emacs --batch write-yourself-a-git.org -f org-babel-tangle\n",
+        "stderr": "Unable to read file \"/Users/vinaykumar/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/write-yourself-a-git/lib/org-html-themes/org/theme-readtheorg-local.setup\"\nUnable to read file \"/Users/vinaykumar/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/write-yourself-a-git/lib/org-html-themes/org/theme-readtheorg-local.setup\"\nCould not read \u2018org-id-locations\u2019 from ~/.emacs.d/.org-id-locations, setting it to nil\nCan\u2019t guess python-indent-offset, using defaults: 4\nCan\u2019t guess python-indent-offset, using defaults: 4\nTangled 93 code blocks from write-yourself-a-git.org\n"
+      }
+    },
+    {
+      "name": "native repository suite",
+      "arguments": [
+        "make",
+        "test"
+      ],
+      "cwd": "/Users/vinaykumar/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/write-yourself-a-git",
+      "expected": {
+        "exit_status": 0
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "emacs --batch write-yourself-a-git.org -f org-babel-tangle\n./wyag-tests.sh\n18 ./wyag-tests.sh working on /tmp/wyag-tests\n20 ./wyag-tests.sh Create repos\n24 ./wyag-tests.sh status\n31 ./wyag-tests.sh hash-object\n37 ./wyag-tests.sh hash-object -w\n46 ./wyag-tests.sh cat-file\n54 ./wyag-tests.sh cat-file with long hash\n62 ./wyag-tests.sh Create commit (git only, nothing is tested)\n86 ./wyag-tests.sh cat-file on commit object without indirection\n94 ./wyag-tests.sh cat-file on tree object redirected from commit\n102 ./wyag-tests.sh Add some directories and commits (git only, nothing is tested)\n131 ./wyag-tests.sh ls-tree\n139 ./wyag-tests.sh checkout\n150 ./wyag-tests.sh rev-parse\n163 ./wyag-tests.sh ls-files\n179 ./wyag-tests.sh gitignore\n200 ./wyag-tests.sh THIS WAS A TRIUMPH\n201 ./wyag-tests.sh I'M MAKING A NOTE HERE\n202 ./wyag-tests.sh HUGE SUCCESS\n204 ./wyag-tests.sh init optional path contract\n",
+        "stderr": "Unable to read file \"/Users/vinaykumar/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/write-yourself-a-git/lib/org-html-themes/org/theme-readtheorg-local.setup\"\nUnable to read file \"/Users/vinaykumar/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/write-yourself-a-git/lib/org-html-themes/org/theme-readtheorg-local.setup\"\nCould not read \u2018org-id-locations\u2019 from ~/.emacs.d/.org-id-locations, setting it to nil\nCan\u2019t guess python-indent-offset, using defaults: 4\nCan\u2019t guess python-indent-offset, using defaults: 4\nTangled 93 code blocks from write-yourself-a-git.org\nhint: Using 'master' as the name for the initial branch. This default branch name\nhint: will change to \"main\" in Git 3.0. To configure the initial branch name\nhint: to use in all of your new repositories, which will suppress this warning,\nhint: call:\nhint:\nhint: \tgit config --global init.defaultBranch <name>\nhint:\nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint:\nhint: \tgit branch -m <name>\nhint:\nhint: Disable this message with \"git config set advice.defaultBranchName false\"\nUpdated 3 paths from the index\n"
+      }
+    },
+    {
+      "name": "init pre-populated worktree",
+      "arguments": [
+        "/Users/vinaykumar/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/write-yourself-a-git/wyag",
+        "init",
+        "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t030-r3n_vh3t/wyag-repo"
+      ],
+      "cwd": "/Users/vinaykumar/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/write-yourself-a-git",
+      "expected": {
+        "exit_status": 0,
+        "stdout": ""
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "explicit existing path state",
+      "arguments": [
+        "wyag init <path>"
+      ],
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t030-r3n_vh3t/wyag-repo",
+      "expected": [
+        "metadata created",
+        "pre-existing files preserved",
+        "no success output"
+      ],
+      "actual": {
+        "before": {
+          "notes.txt": "b6a98d9ce9a2d9149288fa3df42d377c3e42737afdcdaf714e33c0a100b51060",
+          "space name.txt": "9d39745403e5faf662463b32d613eedf45037d0180983ae8bc87f538cf0c9653"
+        },
+        "after": {
+          ".git/HEAD": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+          ".git/config": "baf36ed6321b7188549203fbfa80b98508b9d3bcfa15c2d2c2bad7703648dad1",
+          ".git/description": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+          "notes.txt": "b6a98d9ce9a2d9149288fa3df42d377c3e42737afdcdaf714e33c0a100b51060",
+          "space name.txt": "9d39745403e5faf662463b32d613eedf45037d0180983ae8bc87f538cf0c9653"
+        },
+        "required_paths": [
+          ".git/HEAD",
+          ".git/config",
+          ".git/description",
+          ".git/objects",
+          ".git/refs/heads",
+          ".git/refs/tags"
+        ],
+        "stdout": "",
+        "exit_status": 0
+      }
+    },
+    {
+      "name": "omitted path defaults to current directory",
+      "arguments": [
+        "/Users/vinaykumar/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/write-yourself-a-git/wyag",
+        "init"
+      ],
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t030-r3n_vh3t/default-path",
+      "expected": {
+        "exit_status": 0,
+        "stdout": ""
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "default path",
+      "arguments": [
+        "wyag init"
+      ],
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t030-r3n_vh3t/default-path",
+      "expected": [
+        "exit_status: 0",
+        "stdout empty",
+        "gitdir created"
+      ],
+      "actual": {
+        "exit_status": 0,
+        "stdout": "",
+        "HEAD": "ref: refs/heads/master\n",
+        "gitdir_exists": true
+      }
+    },
+    {
+      "name": "missing target path is created",
+      "arguments": [
+        "/Users/vinaykumar/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/write-yourself-a-git/wyag",
+        "init",
+        "new-repo"
+      ],
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t030-r3n_vh3t/missing-parent",
+      "expected": {
+        "exit_status": 0,
+        "stdout": ""
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "missing explicit target",
+      "arguments": [
+        "wyag init new-repo"
+      ],
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t030-r3n_vh3t/missing-parent",
+      "expected": [
+        "exit_status: 0",
+        "stdout empty",
+        "target and metadata created"
+      ],
+      "actual": {
+        "exit_status": 0,
+        "stdout": "",
+        "target_created": true,
+        "HEAD": "ref: refs/heads/master\n"
+      }
+    },
+    {
+      "name": "regular-file path rejected",
+      "arguments": [
+        "/Users/vinaykumar/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/write-yourself-a-git/wyag",
+        "init",
+        "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t030-r3n_vh3t/regular-file"
+      ],
+      "cwd": "/Users/vinaykumar/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/write-yourself-a-git",
+      "expected": {
+        "exit_status": 1
+      },
+      "actual": {
+        "exit_status": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/Users/vinaykumar/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/write-yourself-a-git/wyag\", line 4, in <module>\n    libwyag.main()\n  File \"/Users/vinaykumar/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/write-yourself-a-git/libwyag.py\", line 58, in main\n    case \"init\"         : cmd_init(args)\n                          ^^^^^^^^^^^^^^\n  File \"/Users/vinaykumar/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/write-yourself-a-git/libwyag.py\", line 181, in cmd_init\n    repo_create(args.path)\n  File \"/Users/vinaykumar/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/write-yourself-a-git/libwyag.py\", line 136, in repo_create\n    raise Exception (f\"{path} is not a directory!\")\nException: /var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t030-r3n_vh3t/regular-file is not a directory!\n"
+      }
+    },
+    {
+      "name": "unsupported regular-file path leaves state unchanged",
+      "arguments": [
+        "wyag init <regular-file>"
+      ],
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t030-r3n_vh3t/regular-file",
+      "expected": [
+        "non-zero exit status",
+        "all fixture files unchanged"
+      ],
+      "actual": {
+        "before": {
+          "default-path/.git/HEAD": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+          "default-path/.git/config": "baf36ed6321b7188549203fbfa80b98508b9d3bcfa15c2d2c2bad7703648dad1",
+          "default-path/.git/description": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+          "git-repo/notes.txt": "b6a98d9ce9a2d9149288fa3df42d377c3e42737afdcdaf714e33c0a100b51060",
+          "git-repo/space name.txt": "9d39745403e5faf662463b32d613eedf45037d0180983ae8bc87f538cf0c9653",
+          "missing-parent/new-repo/.git/HEAD": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+          "missing-parent/new-repo/.git/config": "baf36ed6321b7188549203fbfa80b98508b9d3bcfa15c2d2c2bad7703648dad1",
+          "missing-parent/new-repo/.git/description": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+          "regular-file": "b072885a36ba742a882e9a6db2be87feca22e4ea463bc6cb5f3adf9f685d978c",
+          "wyag-repo/.git/HEAD": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+          "wyag-repo/.git/config": "baf36ed6321b7188549203fbfa80b98508b9d3bcfa15c2d2c2bad7703648dad1",
+          "wyag-repo/.git/description": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+          "wyag-repo/notes.txt": "b6a98d9ce9a2d9149288fa3df42d377c3e42737afdcdaf714e33c0a100b51060",
+          "wyag-repo/space name.txt": "9d39745403e5faf662463b32d613eedf45037d0180983ae8bc87f538cf0c9653"
+        },
+        "after": {
+          "default-path/.git/HEAD": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+          "default-path/.git/config": "baf36ed6321b7188549203fbfa80b98508b9d3bcfa15c2d2c2bad7703648dad1",
+          "default-path/.git/description": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+          "git-repo/notes.txt": "b6a98d9ce9a2d9149288fa3df42d377c3e42737afdcdaf714e33c0a100b51060",
+          "git-repo/space name.txt": "9d39745403e5faf662463b32d613eedf45037d0180983ae8bc87f538cf0c9653",
+          "missing-parent/new-repo/.git/HEAD": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+          "missing-parent/new-repo/.git/config": "baf36ed6321b7188549203fbfa80b98508b9d3bcfa15c2d2c2bad7703648dad1",
+          "missing-parent/new-repo/.git/description": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+          "regular-file": "b072885a36ba742a882e9a6db2be87feca22e4ea463bc6cb5f3adf9f685d978c",
+          "wyag-repo/.git/HEAD": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+          "wyag-repo/.git/config": "baf36ed6321b7188549203fbfa80b98508b9d3bcfa15c2d2c2bad7703648dad1",
+          "wyag-repo/.git/description": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+          "wyag-repo/notes.txt": "b6a98d9ce9a2d9149288fa3df42d377c3e42737afdcdaf714e33c0a100b51060",
+          "wyag-repo/space name.txt": "9d39745403e5faf662463b32d613eedf45037d0180983ae8bc87f538cf0c9653"
+        }
+      }
+    },
+    {
+      "name": "Git control init",
+      "arguments": [
+        "git",
+        "-c",
+        "init.defaultBranch=master",
+        "init",
+        "-q"
+      ],
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t030-r3n_vh3t/git-repo",
+      "expected": {
+        "exit_status": 0
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "Git HEAD ref",
+      "arguments": [
+        "git",
+        "symbolic-ref",
+        "HEAD"
+      ],
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t030-r3n_vh3t/git-repo",
+      "expected": {
+        "exit_status": 0
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "refs/heads/master\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "Wyag stage fixture",
+      "arguments": [
+        "/Users/vinaykumar/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/write-yourself-a-git/wyag",
+        "add",
+        "space name.txt",
+        "notes.txt"
+      ],
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t030-r3n_vh3t/wyag-repo",
+      "expected": {
+        "exit_status": 0
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "Git stage fixture",
+      "arguments": [
+        "git",
+        "add",
+        "notes.txt",
+        "space name.txt"
+      ],
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t030-r3n_vh3t/git-repo",
+      "expected": {
+        "exit_status": 0
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "Git staged index",
+      "arguments": [
+        "git",
+        "ls-files",
+        "--stage"
+      ],
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t030-r3n_vh3t/git-repo",
+      "expected": {
+        "exit_status": 0
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "100644 4a58007052a65fbc2fc3f910f2855f45a4058e74 0\tnotes.txt\n100644 9495c3c5a31810439c36d49aad161b7f3db75d09 0\tspace name.txt\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "Git staged paths",
+      "arguments": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only"
+      ],
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t030-r3n_vh3t/git-repo",
+      "expected": {
+        "exit_status": 0
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "notes.txt\nspace name.txt\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "Git unstaged paths",
+      "arguments": [
+        "git",
+        "diff",
+        "--name-only"
+      ],
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t030-r3n_vh3t/git-repo",
+      "expected": {
+        "exit_status": 0
+      },
+      "actual": {
+        "exit_status": 0,
+        "stdout": "notes.txt\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "staged, unstaged, index and ref parity",
+      "arguments": [
+        "index_read",
+        "git ls-files --stage",
+        "git diff",
+        "git symbolic-ref HEAD"
+      ],
+      "cwd": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t030-r3n_vh3t",
+      "expected": [
+        "matching index entries",
+        "same HEAD ref",
+        "notes.txt unstaged"
+      ],
+      "actual": {
+        "wyag_index": {
+          "notes.txt": "4a58007052a65fbc2fc3f910f2855f45a4058e74",
+          "space name.txt": "9495c3c5a31810439c36d49aad161b7f3db75d09"
+        },
+        "git_index": {
+          "notes.txt": "4a58007052a65fbc2fc3f910f2855f45a4058e74",
+          "space name.txt": "9495c3c5a31810439c36d49aad161b7f3db75d09"
+        },
+        "staged_paths": [
+          "notes.txt",
+          "space name.txt"
+        ],
+        "unstaged_paths": [
+          "notes.txt"
+        ],
+        "wyag_HEAD": "refs/heads/master",
+        "git_HEAD": "refs/heads/master"
+      }
+    },
+    {
+      "name": "temporary fixture cleanup",
+      "arguments": [
+        "TemporaryDirectory cleanup"
+      ],
+      "cwd": "/Users/vinaykumar/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/write-yourself-a-git/work/R21-T030",
+      "expected": {
+        "temporary directory removed": true
+      },
+      "actual": {
+        "temporary directory": "/var/folders/gr/pjs8tjwd6x711s8mv8ct3kdh0000gn/T/r21-t030-r3n_vh3t",
+        "removed": true
+      }
+    }
+  ]
+}

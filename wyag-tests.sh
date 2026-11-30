@@ -200,3 +200,26 @@ cmp file1 file2
 step THIS WAS A TRIUMPH
 step "I'M MAKING A NOTE HERE"
 step "HUGE SUCCESS"
+
+step "init optional path contract"
+mkdir init-default-path
+(cd init-default-path && "$wyag" init > ../init-default.out 2> ../init-default.err)
+test ! -s init-default.out
+test ! -s init-default.err
+test -f init-default-path/.git/HEAD
+test "$(cat init-default-path/.git/HEAD)" = "ref: refs/heads/master"
+
+"$wyag" init init-missing-path > init-missing.out 2> init-missing.err
+test ! -s init-missing.out
+test ! -s init-missing.err
+test -f init-missing-path/.git/HEAD
+test -d init-missing-path/.git/objects
+
+printf 'preserve this file\n' > init-regular-file
+after_before=$(shasum -a 256 init-regular-file)
+if "$wyag" init init-regular-file > init-file.out 2> init-file.err; then
+    echo "init accepted a regular file as its repository path" >&2
+    exit 1
+fi
+grep -q "is not a directory" init-file.err
+test "$(shasum -a 256 init-regular-file)" = "$after_before"

@@ -622,8 +622,15 @@ command, we're only going to need two more things:
    from the object returned by argparse and call the actual
    function with correct values.
 
+The path argument is optional: omitting it passes the current
+directory, while a supplied path may name a directory that does not
+exist yet.  Successful initialization creates the repository metadata
+without printing a success message.  A path that already names a
+regular file is rejected by =repo_create=.
+
    #+BEGIN_SRC python :tangle libwyag.py
    def cmd_init(args):
+       # argparse supplies "." when path is omitted; otherwise pass it through.
        repo_create(args.path)
    #+END_SRC
 
