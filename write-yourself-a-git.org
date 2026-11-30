@@ -518,6 +518,12 @@ create if doesn't already exist) and create the *git directory* inside
  - =.git/description=, holds a free-form description of this
    repository's contents, for humans, and is rarely used.
 
+The creation transition has two important boundaries.  A missing
+worktree is created, and an existing worktree may contain ordinary
+files as long as it does not already contain a non-empty =.git=
+directory.  The latter state is rejected before repository files are
+written; unrelated files in the worktree must remain untouched.
+
 #+BEGIN_SRC python :tangle libwyag.py
   def repo_create(path):
       """Create a new repository at path."""
@@ -530,6 +536,7 @@ create if doesn't already exist) and create the *git directory* inside
       if os.path.exists(repo.worktree):
           if not os.path.isdir(repo.worktree):
               raise Exception (f"{path} is not a directory!")
+          # Refuse to overwrite an existing non-empty Git directory.
           if os.path.exists(repo.gitdir) and os.listdir(repo.gitdir):
               raise Exception (f"{path} is not empty!")
       else:

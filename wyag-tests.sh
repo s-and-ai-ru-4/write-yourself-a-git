@@ -200,3 +200,25 @@ cmp file1 file2
 step THIS WAS A TRIUMPH
 step "I'M MAKING A NOTE HERE"
 step "HUGE SUCCESS"
+
+step "repo_create state transitions"
+mkdir -p create-existing-worktree
+printf 'alpha\n' > create-existing-worktree/notes.txt
+printf 'space\n' > "create-existing-worktree/space name.txt"
+"$wyag" init create-existing-worktree
+test -d create-existing-worktree/.git/objects
+test -d create-existing-worktree/.git/refs/heads
+test "$(cat create-existing-worktree/.git/HEAD)" = "ref: refs/heads/master"
+test "$(cat create-existing-worktree/notes.txt)" = "alpha"
+test "$(cat 'create-existing-worktree/space name.txt')" = "space"
+
+mkdir -p create-nonempty-gitdir/.git
+printf 'keep me\n' > create-nonempty-gitdir/.git/sentinel
+before=$(find create-nonempty-gitdir -type f | sort)
+if "$wyag" init create-nonempty-gitdir > create.out 2> create.err; then
+    echo "repo_create accepted a non-empty .git directory" >&2
+    exit 1
+fi
+test "$(cat create-nonempty-gitdir/.git/sentinel)" = "keep me"
+after=$(find create-nonempty-gitdir -type f | sort)
+test "$before" = "$after"
