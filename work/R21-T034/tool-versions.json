@@ -1,0 +1,25 @@
+{
+  "python": {
+    "available": true,
+    "version": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]"
+  },
+  "git": {
+    "available": true,
+    "executable": "/usr/bin/git",
+    "exit_status": 0,
+    "version": "git version 2.54.0 (Apple Git-157)"
+  },
+  "make": {
+    "available": true,
+    "executable": "/usr/bin/make",
+    "exit_status": 0,
+    "version": "GNU Make 3.81"
+  },
+  "emacs": {
+    "available_for_tangle": true,
+    "version": "GNU Emacs 31.1",
+    "distribution": "Emacs-31.1-universal.dmg",
+    "distribution_sha256": "f0383bcbf0104947d3a46266aae43e3dc9e38fd68eeb35f11ee6b9444277b8ec",
+    "installation": "Temporary extract under /tmp; removed after tangling"
+  }
+}

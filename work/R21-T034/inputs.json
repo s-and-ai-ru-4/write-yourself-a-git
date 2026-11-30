@@ -1,0 +1,24 @@
+{
+  "fixture": {
+    "notes.txt": "alpha\n",
+    "second file.txt": "before\n",
+    "staged_notes.txt": "alpha staged\n",
+    "unstaged_second_file.txt": "after\n",
+    "path with spaces.txt": "quoted path\n",
+    "literal*.txt": "literal wildcard\n",
+    "literal-match.txt": "unrelated match\n"
+  },
+  "wyag_add_arguments": [
+    "path with spaces.txt",
+    "literal*.txt"
+  ],
+  "expected_missing_path_argument": "missing*.txt",
+  "normalization": "fixed author/committer identity and dates; compare index names, modes, and blob ids while ignoring filesystem timestamps",
+  "checks": [
+    "native shell test runner succeeds and executes path quoting case",
+    "exact indexed paths and index object ids match Git CLI",
+    "staged and unstaged state is preserved",
+    "ref state does not change while adding files",
+    "quoted missing wildcard fails without changing the index"
+  ]
+}
