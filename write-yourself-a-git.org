@@ -3243,6 +3243,7 @@ And the command itself:
       head = tree_to_dict(repo, "HEAD")
       for entry in index.entries:
           if entry.name in head:
+              # Report staged modification only when the index blob SHA differs from HEAD.
               if head[entry.name] != entry.sha:
                   print("  modified:", entry.name)
               del head[entry.name] # Delete the key

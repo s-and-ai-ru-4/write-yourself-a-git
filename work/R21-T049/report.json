@@ -1,0 +1,105 @@
+{
+  "task": "R21-T049",
+  "item": "cmd_status_head_index",
+  "cases": [
+    {
+      "name": "native_wyag_tests_sh_with_cmd_status_head_index_regression",
+      "result": {
+        "args": [
+          "./wyag-tests.sh"
+        ],
+        "returncode": 0,
+        "stdout": "18 ./wyag-tests.sh working on /tmp/wyag-tests\n20 ./wyag-tests.sh Create repos\n24 ./wyag-tests.sh status\n31 ./wyag-tests.sh hash-object\n37 ./wyag-tests.sh hash-object -w\n46 ./wyag-tests.sh cat-file\n54 ./wyag-tests.sh cat-file with long hash\n62 ./wyag-tests.sh Create commit (git only, nothing is tested)\n86 ./wyag-tests.sh cat-file on commit object without indirection\n94 ./wyag-tests.sh cat-file on tree object redirected from commit\n102 ./wyag-tests.sh Add some directories and commits (git only, nothing is tested)\n131 ./wyag-tests.sh ls-tree\n139 ./wyag-tests.sh checkout\n150 ./wyag-tests.sh rev-parse\n163 ./wyag-tests.sh ls-files\n179 ./wyag-tests.sh gitignore\n200 ./wyag-tests.sh cmd_status_head_index modified condition regression\n  modified: regression_target.txt\n211 ./wyag-tests.sh THIS WAS A TRIUMPH\n212 ./wyag-tests.sh I'M MAKING A NOTE HERE\n213 ./wyag-tests.sh HUGE SUCCESS\n",
+        "stderr": "hint: Using 'master' as the name for the initial branch. This default branch name\nhint: will change to \"main\" in Git 3.0. To configure the initial branch name\nhint: to use in all of your new repositories, which will suppress this warning,\nhint: call:\nhint:\nhint: \tgit config --global init.defaultBranch <name>\nhint:\nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint:\nhint: \tgit branch -m <name>\nhint:\nhint: Disable this message with \"git config set advice.defaultBranchName false\"\nUpdated 3 paths from the index\n"
+      },
+      "passed": true
+    },
+    {
+      "name": "cmd_status_head_index_staged_and_unstaged_fixtures",
+      "inputs": {
+        "notes.txt": "alpha\nstaged-change\n (staged)",
+        "second file.txt": "beta\nunstaged-change\n (unstaged)"
+      },
+      "expected": {
+        "wyag_status_stdout": "On branch master.\nChanges to be committed:\n  modified: notes.txt\n\nChanges not staged for commit:\n  modified: second file.txt\n\nUntracked files:\n",
+        "git_status_porcelain": "M  notes.txt\n M \"second file.txt\"\n"
+      },
+      "actual": {
+        "wyag_status": {
+          "args": [
+            "/Users/bhumilchoudhary/Desktop/write-yourself-a-git/wyag",
+            "status"
+          ],
+          "returncode": 0,
+          "stdout": "On branch master.\nChanges to be committed:\n  modified: notes.txt\n\nChanges not staged for commit:\n  modified: second file.txt\n\nUntracked files:\n",
+          "stderr": ""
+        },
+        "git_status": {
+          "args": [
+            "git",
+            "status",
+            "--porcelain"
+          ],
+          "returncode": 0,
+          "stdout": "M  notes.txt\n M \"second file.txt\"\n",
+          "stderr": ""
+        }
+      },
+      "before_state": {
+        "objects": [
+          "28/c91554fc081401c4df62299b148248bb96f49d",
+          "4a/58007052a65fbc2fc3f910f2855f45a4058e74",
+          "65/b2df87f7df3aeedef04be96703e55ac19c2cfb",
+          "83/119fa0d23ed0b924878ae3704b408c6261c07d",
+          "d8/f02a38c997f96ae9136cc7daefb944830e68da"
+        ],
+        "refs": {
+          "refs/heads/master": "83119fa0d23ed0b924878ae3704b408c6261c07d"
+        },
+        "index_sha256": "b9214a504e11bd38f08557c59426ab4096a71054f34796f38374b07ba21c9e8a"
+      },
+      "after_state": {
+        "objects": [
+          "28/c91554fc081401c4df62299b148248bb96f49d",
+          "4a/58007052a65fbc2fc3f910f2855f45a4058e74",
+          "65/b2df87f7df3aeedef04be96703e55ac19c2cfb",
+          "83/119fa0d23ed0b924878ae3704b408c6261c07d",
+          "d8/f02a38c997f96ae9136cc7daefb944830e68da"
+        ],
+        "refs": {
+          "refs/heads/master": "83119fa0d23ed0b924878ae3704b408c6261c07d"
+        },
+        "index_sha256": "b9214a504e11bd38f08557c59426ab4096a71054f34796f38374b07ba21c9e8a"
+      },
+      "passed": true
+    },
+    {
+      "name": "cmd_status_head_index_one_condition_mutant_rejected",
+      "inputs": {
+        "original_condition": "if head[entry.name] != entry.sha:",
+        "mutant_condition": "if head[entry.name] == entry.sha:"
+      },
+      "expected": {
+        "mutant_rejected_nonzero": true,
+        "error_type": "AssertionError"
+      },
+      "actual": {
+        "args": [
+          "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+          "-c",
+          "import io, os, sys\nfrom contextlib import redirect_stdout\nsys.path.insert(0, '/var/folders/5w/d7jqd49x35dgv6q462sdz7d00000gn/T/r21_t049_isolated_ta1mwntu/mutant_mod')\nimport libwyag\nos.chdir('/var/folders/5w/d7jqd49x35dgv6q462sdz7d00000gn/T/r21_t049_isolated_ta1mwntu/sample_repo')\nr = libwyag.repo_find()\nidx = libwyag.index_read(r)\nbuf = io.StringIO()\nwith redirect_stdout(buf):\n    libwyag.cmd_status_head_index(r, idx)\nout = buf.getvalue()\nassert '  modified: notes.txt' in out and '  modified: second file.txt' not in out, out\n"
+        ],
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n    assert '  modified: notes.txt' in out and '  modified: second file.txt' not in out, out\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Changes to be committed:\n  modified: second file.txt\n\n"
+      },
+      "passed": true
+    }
+  ],
+  "tool_versions": {
+    "python3": "Python 3.14.7",
+    "git": "git version 2.55.0",
+    "make": "GNU Make 3.81",
+    "emacs": "GNU Emacs 31.1"
+  }
+}

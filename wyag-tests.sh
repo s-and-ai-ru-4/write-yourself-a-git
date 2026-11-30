@@ -197,6 +197,17 @@ cmp file1 file2
 
 
 
+step "cmd_status_head_index modified condition regression"
+cd left
+echo "base" > regression_target.txt
+git add regression_target.txt
+git commit -m "add regression_target" >/dev/null
+echo "staged-update" >> regression_target.txt
+git add regression_target.txt
+"$wyag" status | grep -F "  modified: regression_target.txt"
+git reset --hard HEAD~1 >/dev/null
+cd ..
+
 step THIS WAS A TRIUMPH
 step "I'M MAKING A NOTE HERE"
 step "HUGE SUCCESS"
