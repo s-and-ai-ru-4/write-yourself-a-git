@@ -17,18 +17,18 @@
       ],
       "cwd": "/Users/pratishthasingh/Downloads/s&ai/write-yourself-a-git",
       "exit_status": 0,
-      "stdout": "./wyag-tests.sh\n16 ./wyag-tests.sh working on /var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/wyag-tests.IyO1ar\n18 ./wyag-tests.sh Create repos\n22 ./wyag-tests.sh status\n29 ./wyag-tests.sh hash-object\n35 ./wyag-tests.sh hash-object -w\n44 ./wyag-tests.sh cat-file\n52 ./wyag-tests.sh cat-file with long hash\n60 ./wyag-tests.sh Create commit (git only, nothing is tested)\n84 ./wyag-tests.sh cat-file on commit object without indirection\n92 ./wyag-tests.sh cat-file on tree object redirected from commit\n100 ./wyag-tests.sh Add some directories and commits (git only, nothing is tested)\n129 ./wyag-tests.sh ls-tree\n137 ./wyag-tests.sh checkout\n148 ./wyag-tests.sh rev-parse\n161 ./wyag-tests.sh ls-files\n169 ./wyag-tests.sh ls-files path quoting\nargument[0]=<path with spaces.txt>\nargument[1]=<literal*.txt>\nPASS: missing wildcard path rejected without changing the index\n230 ./wyag-tests.sh gitignore\n251 ./wyag-tests.sh THIS WAS A TRIUMPH\n252 ./wyag-tests.sh I'M MAKING A NOTE HERE\n253 ./wyag-tests.sh HUGE SUCCESS\n",
+      "stdout": "./wyag-tests.sh\n16 ./wyag-tests.sh working on /var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/wyag-tests.TWiffQ\n18 ./wyag-tests.sh Create repos\n22 ./wyag-tests.sh status\n29 ./wyag-tests.sh hash-object\n35 ./wyag-tests.sh hash-object -w\n44 ./wyag-tests.sh cat-file\n52 ./wyag-tests.sh cat-file with long hash\n60 ./wyag-tests.sh Create commit (git only, nothing is tested)\n84 ./wyag-tests.sh cat-file on commit object without indirection\n92 ./wyag-tests.sh cat-file on tree object redirected from commit\n100 ./wyag-tests.sh Add some directories and commits (git only, nothing is tested)\n129 ./wyag-tests.sh ls-tree\n137 ./wyag-tests.sh checkout\n148 ./wyag-tests.sh rev-parse\n161 ./wyag-tests.sh ls-files\n169 ./wyag-tests.sh ls-files path quoting\nargument[0]=<path with spaces.txt>\nargument[1]=<literal*.txt>\nPASS: missing wildcard path rejected without changing the index\n230 ./wyag-tests.sh gitignore\n251 ./wyag-tests.sh THIS WAS A TRIUMPH\n252 ./wyag-tests.sh I'M MAKING A NOTE HERE\n253 ./wyag-tests.sh HUGE SUCCESS\n",
       "stderr": "hint: Using 'master' as the name for the initial branch. This default branch name\nhint: will change to \"main\" in Git 3.0. To configure the initial branch name\nhint: to use in all of your new repositories, which will suppress this warning,\nhint: call:\nhint:\nhint: \tgit config --global init.defaultBranch <name>\nhint:\nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint:\nhint: \tgit branch -m <name>\nhint:\nhint: Disable this message with \"git config set advice.defaultBranchName false\"\nUpdated 3 paths from the index\n"
     },
     {
       "argv": [
         "git",
         "-C",
-        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
         "init",
         "--quiet"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
       "stdout": "",
       "stderr": ""
@@ -37,12 +37,12 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
         "config",
         "user.name",
         "R21-T034 Test"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
       "stdout": "",
       "stderr": ""
@@ -51,12 +51,12 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
         "config",
         "user.email",
         "r21-t034@example.invalid"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
       "stdout": "",
       "stderr": ""
@@ -65,13 +65,13 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
         "add",
         "--",
         "notes.txt",
         "second file.txt"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
       "stdout": "",
       "stderr": ""
@@ -80,14 +80,14 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
         "commit",
         "--quiet",
         "--no-gpg-sign",
         "-m",
         "Initial path quoting state"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
       "stdout": "",
       "stderr": ""
@@ -96,12 +96,12 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
         "add",
         "--",
         "notes.txt"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
       "stdout": "",
       "stderr": ""
@@ -110,12 +110,12 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
         "status",
         "--porcelain=v1",
         "-z"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
       "stdout": "M  notes.txt\u0000 M second file.txt\u0000",
       "stderr": ""
@@ -124,12 +124,12 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
         "cat-file",
         "blob",
         ":notes.txt"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
       "stdout": "alpha staged\n",
       "stderr": ""
@@ -138,11 +138,11 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
         "show-ref",
         "--head"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
       "stdout": "26b71d7358a21d37891855949a51efb3988c2db2 HEAD\n26b71d7358a21d37891855949a51efb3988c2db2 refs/heads/master\n",
       "stderr": ""
@@ -151,11 +151,11 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
         "rev-parse",
         "HEAD"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
       "stdout": "26b71d7358a21d37891855949a51efb3988c2db2\n",
       "stderr": ""
@@ -167,7 +167,7 @@
         "path with spaces.txt",
         "literal*.txt"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
       "stdout": "",
       "stderr": ""
@@ -177,21 +177,21 @@
         "/Users/pratishthasingh/Downloads/s&ai/write-yourself-a-git/wyag",
         "ls-files"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
-      "stdout": "notes.txt\nsecond file.txt\nliteral*.txt\npath with spaces.txt\n",
+      "stdout": "notes.txt\nsecond file.txt\npath with spaces.txt\nliteral*.txt\n",
       "stderr": ""
     },
     {
       "argv": [
         "git",
         "-C",
-        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
         "ls-files"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
-      "stdout": "notes.txt\nsecond file.txt\nliteral*.txt\npath with spaces.txt\n",
+      "stdout": "notes.txt\nsecond file.txt\npath with spaces.txt\nliteral*.txt\n",
       "stderr": ""
     },
     {
@@ -200,23 +200,23 @@
         "ls-files",
         "--verbose"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
-      "stdout": "Index file format v2, containing 4 entries.\nnotes.txt\n  regular file with perms: 644\n  on blob: cf48de137b40d007a3ca7d6f5ed070ef2657e8d7\n  created: 2026-11-30 12:14:00.929100436, modified: 2026-11-30 12:14:00.929100436\n  device: 16777234, inode: 5499488\n  user: pratishthasingh (501)  group: staff (20)\n  flags: stage=0 assume_valid=False\nsecond file.txt\n  regular file with perms: 644\n  on blob: 90be1f3056c4f471f977a28497b8d4b392c55a02\n  created: 2026-11-30 12:14:00.899112382, modified: 2026-11-30 12:14:00.899112382\n  device: 16777234, inode: 5499489\n  user: pratishthasingh (501)  group: staff (20)\n  flags: stage=0 assume_valid=False\nliteral*.txt\n  regular file with perms: 644\n  on blob: d2b3e3e1fb26d3bca7c638e0a7d0a22c7f531d4c\n  created: 2026-11-30 12:14:00.981093237, modified: 2026-11-30 12:14:00.981093237\n  device: 16777234, inode: 5499525\n  user: pratishthasingh (501)  group: staff (20)\n  flags: stage=0 assume_valid=False\npath with spaces.txt\n  regular file with perms: 644\n  on blob: c3e9a9ad3dafce24cd73f7c2d3dd49118c4abdc2\n  created: 2026-11-30 12:14:00.980975321, modified: 2026-11-30 12:14:00.980975321\n  device: 16777234, inode: 5499524\n  user: pratishthasingh (501)  group: staff (20)\n  flags: stage=0 assume_valid=False\n",
+      "stdout": "Index file format v2, containing 4 entries.\nnotes.txt\n  regular file with perms: 644\n  on blob: cf48de137b40d007a3ca7d6f5ed070ef2657e8d7\n  created: 2026-11-30 12:22:23.79494555, modified: 2026-11-30 12:22:23.79494555\n  device: 16777234, inode: 5500732\n  user: pratishthasingh (501)  group: staff (20)\n  flags: stage=0 assume_valid=False\nsecond file.txt\n  regular file with perms: 644\n  on blob: 90be1f3056c4f471f977a28497b8d4b392c55a02\n  created: 2026-11-30 12:22:23.57490635, modified: 2026-11-30 12:22:23.57490635\n  device: 16777234, inode: 5500733\n  user: pratishthasingh (501)  group: staff (20)\n  flags: stage=0 assume_valid=False\npath with spaces.txt\n  regular file with perms: 644\n  on blob: c3e9a9ad3dafce24cd73f7c2d3dd49118c4abdc2\n  created: 2026-11-30 12:22:23.117984302, modified: 2026-11-30 12:22:23.117984302\n  device: 16777234, inode: 5500768\n  user: pratishthasingh (501)  group: staff (20)\n  flags: stage=0 assume_valid=False\nliteral*.txt\n  regular file with perms: 644\n  on blob: d2b3e3e1fb26d3bca7c638e0a7d0a22c7f531d4c\n  created: 2026-11-30 12:22:23.118064927, modified: 2026-11-30 12:22:23.118064927\n  device: 16777234, inode: 5500769\n  user: pratishthasingh (501)  group: staff (20)\n  flags: stage=0 assume_valid=False\n",
       "stderr": ""
     },
     {
       "argv": [
         "git",
         "-C",
-        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
         "ls-files",
         "--stage",
         "-z"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
-      "stdout": "100644 cf48de137b40d007a3ca7d6f5ed070ef2657e8d7 0\tnotes.txt\u0000100644 90be1f3056c4f471f977a28497b8d4b392c55a02 0\tsecond file.txt\u0000100644 d2b3e3e1fb26d3bca7c638e0a7d0a22c7f531d4c 0\tliteral*.txt\u0000100644 c3e9a9ad3dafce24cd73f7c2d3dd49118c4abdc2 0\tpath with spaces.txt\u0000",
+      "stdout": "100644 cf48de137b40d007a3ca7d6f5ed070ef2657e8d7 0\tnotes.txt\u0000100644 90be1f3056c4f471f977a28497b8d4b392c55a02 0\tsecond file.txt\u0000100644 c3e9a9ad3dafce24cd73f7c2d3dd49118c4abdc2 0\tpath with spaces.txt\u0000100644 d2b3e3e1fb26d3bca7c638e0a7d0a22c7f531d4c 0\tliteral*.txt\u0000",
       "stderr": ""
     },
     {
@@ -225,7 +225,7 @@
         "hash-object",
         "notes.txt"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
       "stdout": "cf48de137b40d007a3ca7d6f5ed070ef2657e8d7\n",
       "stderr": ""
@@ -234,12 +234,12 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
         "hash-object",
         "--",
         "notes.txt"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
       "stdout": "cf48de137b40d007a3ca7d6f5ed070ef2657e8d7\n",
       "stderr": ""
@@ -250,7 +250,7 @@
         "hash-object",
         "second file.txt"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
       "stdout": "294186e497a23bf3fbfde12aacc7f720f668fe9a\n",
       "stderr": ""
@@ -259,12 +259,12 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
         "hash-object",
         "--",
         "second file.txt"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
       "stdout": "294186e497a23bf3fbfde12aacc7f720f668fe9a\n",
       "stderr": ""
@@ -275,7 +275,7 @@
         "hash-object",
         "path with spaces.txt"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
       "stdout": "c3e9a9ad3dafce24cd73f7c2d3dd49118c4abdc2\n",
       "stderr": ""
@@ -284,12 +284,12 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
         "hash-object",
         "--",
         "path with spaces.txt"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
       "stdout": "c3e9a9ad3dafce24cd73f7c2d3dd49118c4abdc2\n",
       "stderr": ""
@@ -300,7 +300,7 @@
         "hash-object",
         "literal*.txt"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
       "stdout": "d2b3e3e1fb26d3bca7c638e0a7d0a22c7f531d4c\n",
       "stderr": ""
@@ -309,12 +309,12 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
         "hash-object",
         "--",
         "literal*.txt"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
       "stdout": "d2b3e3e1fb26d3bca7c638e0a7d0a22c7f531d4c\n",
       "stderr": ""
@@ -323,11 +323,11 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
         "show-ref",
         "--head"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
       "stdout": "26b71d7358a21d37891855949a51efb3988c2db2 HEAD\n26b71d7358a21d37891855949a51efb3988c2db2 refs/heads/master\n",
       "stderr": ""
@@ -336,11 +336,11 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
         "rev-parse",
         "HEAD"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
       "stdout": "26b71d7358a21d37891855949a51efb3988c2db2\n",
       "stderr": ""
@@ -349,14 +349,14 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
         "ls-files",
         "--stage",
         "-z"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
-      "stdout": "100644 cf48de137b40d007a3ca7d6f5ed070ef2657e8d7 0\tnotes.txt\u0000100644 90be1f3056c4f471f977a28497b8d4b392c55a02 0\tsecond file.txt\u0000100644 d2b3e3e1fb26d3bca7c638e0a7d0a22c7f531d4c 0\tliteral*.txt\u0000100644 c3e9a9ad3dafce24cd73f7c2d3dd49118c4abdc2 0\tpath with spaces.txt\u0000",
+      "stdout": "100644 cf48de137b40d007a3ca7d6f5ed070ef2657e8d7 0\tnotes.txt\u0000100644 90be1f3056c4f471f977a28497b8d4b392c55a02 0\tsecond file.txt\u0000100644 c3e9a9ad3dafce24cd73f7c2d3dd49118c4abdc2 0\tpath with spaces.txt\u0000100644 d2b3e3e1fb26d3bca7c638e0a7d0a22c7f531d4c 0\tliteral*.txt\u0000",
       "stderr": ""
     },
     {
@@ -365,7 +365,7 @@
         "add",
         "missing*.txt"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 1,
       "stdout": "",
       "stderr": "Traceback (most recent call last):\n  File \"/Users/pratishthasingh/Downloads/s&ai/write-yourself-a-git/wyag\", line 4, in <module>\n    libwyag.main()\n    ~~~~~~~~~~~~^^\n  File \"/Users/pratishthasingh/Downloads/s&ai/write-yourself-a-git/libwyag.py\", line 52, in main\n    case \"add\"          : cmd_add(args)\n                          ~~~~~~~^^^^^^\n  File \"/Users/pratishthasingh/Downloads/s&ai/write-yourself-a-git/libwyag.py\", line 1384, in cmd_add\n    add(repo, args.path)\n    ~~~^^^^^^^^^^^^^^^^^\n  File \"/Users/pratishthasingh/Downloads/s&ai/write-yourself-a-git/libwyag.py\", line 1399, in add\n    raise Exception(f\"Not a file, or outside the worktree: {paths}\")\nException: Not a file, or outside the worktree: ['missing*.txt']\n"
@@ -374,19 +374,19 @@
       "argv": [
         "git",
         "-C",
-        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
         "ls-files",
         "--stage",
         "-z"
       ],
-      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-dnxyl0xb/repo",
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T034-repo-w3o0l8au/repo",
       "exit_status": 0,
-      "stdout": "100644 cf48de137b40d007a3ca7d6f5ed070ef2657e8d7 0\tnotes.txt\u0000100644 90be1f3056c4f471f977a28497b8d4b392c55a02 0\tsecond file.txt\u0000100644 d2b3e3e1fb26d3bca7c638e0a7d0a22c7f531d4c 0\tliteral*.txt\u0000100644 c3e9a9ad3dafce24cd73f7c2d3dd49118c4abdc2 0\tpath with spaces.txt\u0000",
+      "stdout": "100644 cf48de137b40d007a3ca7d6f5ed070ef2657e8d7 0\tnotes.txt\u0000100644 90be1f3056c4f471f977a28497b8d4b392c55a02 0\tsecond file.txt\u0000100644 c3e9a9ad3dafce24cd73f7c2d3dd49118c4abdc2 0\tpath with spaces.txt\u0000100644 d2b3e3e1fb26d3bca7c638e0a7d0a22c7f531d4c 0\tliteral*.txt\u0000",
       "stderr": ""
     }
   ],
   "native_test_names": [
-    "working on /var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/wyag-tests.IyO1ar",
+    "working on /var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/wyag-tests.TWiffQ",
     "Create repos",
     "status",
     "hash-object",
@@ -498,14 +498,14 @@
       "expected": [
         "notes.txt",
         "second file.txt",
-        "literal*.txt",
-        "path with spaces.txt"
+        "path with spaces.txt",
+        "literal*.txt"
       ],
       "actual": [
         "notes.txt",
         "second file.txt",
-        "literal*.txt",
-        "path with spaces.txt"
+        "path with spaces.txt",
+        "literal*.txt"
       ]
     },
     {
@@ -538,13 +538,13 @@
           "100644",
           "90be1f3056c4f471f977a28497b8d4b392c55a02"
         ],
-        "literal*.txt": [
-          "100644",
-          "d2b3e3e1fb26d3bca7c638e0a7d0a22c7f531d4c"
-        ],
         "path with spaces.txt": [
           "100644",
           "c3e9a9ad3dafce24cd73f7c2d3dd49118c4abdc2"
+        ],
+        "literal*.txt": [
+          "100644",
+          "d2b3e3e1fb26d3bca7c638e0a7d0a22c7f531d4c"
         ]
       },
       "actual": {
@@ -556,13 +556,13 @@
           "100644",
           "90be1f3056c4f471f977a28497b8d4b392c55a02"
         ],
-        "literal*.txt": [
-          "100644",
-          "d2b3e3e1fb26d3bca7c638e0a7d0a22c7f531d4c"
-        ],
         "path with spaces.txt": [
           "100644",
           "c3e9a9ad3dafce24cd73f7c2d3dd49118c4abdc2"
+        ],
+        "literal*.txt": [
+          "100644",
+          "d2b3e3e1fb26d3bca7c638e0a7d0a22c7f531d4c"
         ]
       }
     },
@@ -622,14 +622,14 @@
           "90be1f3056c4f471f977a28497b8d4b392c55a02",
           "0"
         ],
-        "literal*.txt": [
-          "100644",
-          "d2b3e3e1fb26d3bca7c638e0a7d0a22c7f531d4c",
-          "0"
-        ],
         "path with spaces.txt": [
           "100644",
           "c3e9a9ad3dafce24cd73f7c2d3dd49118c4abdc2",
+          "0"
+        ],
+        "literal*.txt": [
+          "100644",
+          "d2b3e3e1fb26d3bca7c638e0a7d0a22c7f531d4c",
           "0"
         ]
       },
@@ -644,14 +644,14 @@
           "90be1f3056c4f471f977a28497b8d4b392c55a02",
           "0"
         ],
-        "literal*.txt": [
-          "100644",
-          "d2b3e3e1fb26d3bca7c638e0a7d0a22c7f531d4c",
-          "0"
-        ],
         "path with spaces.txt": [
           "100644",
           "c3e9a9ad3dafce24cd73f7c2d3dd49118c4abdc2",
+          "0"
+        ],
+        "literal*.txt": [
+          "100644",
+          "d2b3e3e1fb26d3bca7c638e0a7d0a22c7f531d4c",
           "0"
         ]
       }
