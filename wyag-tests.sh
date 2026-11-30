@@ -59,6 +59,18 @@ git cat-file blob b17df541639ec7814a9ad274e177d9f8da1eb951 > ../file2
 cd ..
 cmp file1 file2
 
+step cat-file argument boundaries
+cd left
+set +e
+"$wyag" cat-file blob 0000000000000000000000000000000000000000 > /dev/null 2>&1
+rc_missing=$?
+"$wyag" cat-file blob > /dev/null 2>&1
+rc_noarg=$?
+set -e
+test "$rc_missing" -ne 0
+test "$rc_noarg" -ne 0
+cd ..
+
 step "Create commit (git only, nothing is tested)" #@FIXME Add wyag commit
 cd left
 echo "Aleph" > hebraic-letter.txt

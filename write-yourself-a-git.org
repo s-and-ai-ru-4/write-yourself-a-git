@@ -842,16 +842,19 @@ class to use.   We convert the size to a Python integer, and check if
 it matches.
 
 When all is done, we just call the correct constructor for that
-object's format.
+object's format.  Both =repo= and =sha= are required arguments: if the
+object path does not exist, =object_read= returns =None=, whereas a
+corrupt header length or unknown object type raises an =Exception=.
 
 #+BEGIN_SRC python :tangle libwyag.py
   def object_read(repo, sha):
       """Read object sha from Git repository repo.  Return a
-      GitObject whose exact type depends on the object."""
+      GitObject whose exact type depends on the object, or None if
+      the object file does not exist."""
 
       path = repo_file(repo, "objects", sha[0:2], sha[2:])
 
-      if not os.path.isfile(path):
+      if not path or not os.path.isfile(path):
           return None
 
       with open (path, "rb") as f:

@@ -1,0 +1,53 @@
+{
+  "task": "R21-T050",
+  "item": "object_read",
+  "tool_versions": {
+    "python": "3.14.7",
+    "git": "git version 2.55.0",
+    "emacs": "GNU Emacs 31.1"
+  },
+  "results": [
+    {
+      "case": "native_wyag_tests",
+      "command": "./wyag-tests.sh",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "case": "object_read_minimum_valid",
+      "args": [
+        "repo",
+        "9fbf57365b84784b8727fbc6072d446189878f23"
+      ],
+      "expected": "GitBlob('alpha\\nstaged\\n')",
+      "actual": "b'alpha\\nstaged\\n'",
+      "passed": true
+    },
+    {
+      "case": "object_read_missing_sha",
+      "args": [
+        "repo",
+        "0000000000000000000000000000000000000000"
+      ],
+      "expected": "None",
+      "actual": "None",
+      "passed": true
+    },
+    {
+      "case": "object_read_missing_required_arg",
+      "args": [
+        "repo"
+      ],
+      "expected": "TypeError",
+      "actual": "TypeError",
+      "passed": true
+    },
+    {
+      "case": "cli_cat_file_missing_object_arg",
+      "command": "wyag cat-file blob",
+      "exit_code": 2,
+      "expected": "non-zero exit",
+      "passed": true
+    }
+  ]
+}
