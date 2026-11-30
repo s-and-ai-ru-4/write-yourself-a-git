@@ -1,0 +1,41 @@
+{
+  "task": "R21-T053",
+  "item": "ref_create",
+  "tool_versions": {
+    "python": "3.14.7",
+    "git": "git version 2.55.0",
+    "emacs": "GNU Emacs 31.1"
+  },
+  "results": [
+    {
+      "case": "native_wyag_tests",
+      "command": "./wyag-tests.sh",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "case": "ref_create_state_transition",
+      "before": {
+        "HEAD": "ref: refs/heads/master",
+        "refs/heads/master": "525a8a5b6afe3c7b8ffc0dbdf3980020cbc894b3",
+        "index_sha256": "dc1fd89f3e861df4d77cff1c5f8914da6cb3606b89f1470452a671514967d272",
+        "refs/tags/v1.0_exists": false
+      },
+      "after": {
+        "HEAD": "ref: refs/heads/master",
+        "refs/heads/master": "525a8a5b6afe3c7b8ffc0dbdf3980020cbc894b3",
+        "index_sha256": "dc1fd89f3e861df4d77cff1c5f8914da6cb3606b89f1470452a671514967d272",
+        "refs/tags/v1.0_exists": true,
+        "refs/tags/v1.0": "525a8a5b6afe3c7b8ffc0dbdf3980020cbc894b3"
+      },
+      "passed": true
+    },
+    {
+      "case": "cli_tag_invalid_ref_no_state_change",
+      "command": "wyag tag v_bad nonexistent_ref",
+      "exit_code": 1,
+      "tag_created": false,
+      "passed": true
+    }
+  ]
+}

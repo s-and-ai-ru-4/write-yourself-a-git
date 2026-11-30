@@ -160,6 +160,23 @@ git rev-parse 8a617  >> ../file2
 cd ..
 cmp file1 file2
 
+step tag / ref_create state transition
+cd left
+head_before=$(cat .git/HEAD)
+master_before=$(cat .git/refs/heads/master)
+"$wyag" tag v1.0 HEAD
+test -f .git/refs/tags/v1.0
+test "$(cat .git/refs/tags/v1.0)" = "$master_before"
+test "$(cat .git/HEAD)" = "$head_before"
+test "$(cat .git/refs/heads/master)" = "$master_before"
+set +e
+"$wyag" tag v1.0_bad nonexistent_object > /dev/null 2>&1
+rc_bad_tag=$?
+set -e
+test "$rc_bad_tag" -ne 0
+test ! -e .git/refs/tags/v1.0_bad
+cd ..
+
 step "ls-files "
 cd left
 "$wyag" ls-files > ../file1
