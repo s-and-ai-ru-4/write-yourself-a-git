@@ -7,4 +7,6 @@ PASS  unrelated: axb.txt, other.txt, notes.txt are not staged  staged=['a*b.txt'
 PASS  edge: add of a missing path exits non-zero  rc=1 err=(f"Not a file, or outside the worktree: {paths}")
 Exception: Not a file, or outside the worktree: ['does not exist.txt']
 PASS  edge: failed add leaves the index unchanged  rc=0
-PASS  edge: add of a file outside the worktree exits non-zero  rc=1 err=not remove paths outside of worktree: ['/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpk3hhhq8n/outside/stray.txt']
+PASS  edge: add of a file outside the worktree exits non-zero  rc=1 err=not remove paths outside of worktree: ['/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmp57yf69c1/outside/stray.txt']
+PASS  shell: sh-parsed add with escaped glob exits 0  rc=0 err=
+PASS  shell: only the named files are staged (axb.txt absent)  staged=['a*b.txt', 'my file.txt']

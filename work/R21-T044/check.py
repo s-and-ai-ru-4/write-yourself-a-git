@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """R21-T044 check: cmd_add. Runs libwyag add in temp repos and compares the index with Git CLI."""
-import os, subprocess, sys, tempfile
+import os, shlex, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -94,6 +94,29 @@ with tempfile.TemporaryDirectory() as tmp:
     out = wy(["add", os.path.join(outside, "stray.txt")], wd, home)
     check("edge: add of a file outside the worktree exits non-zero", out.returncode != 0,
           f"rc={out.returncode} err={out.stderr.strip()[-120:]}")
+
+# Shell case: sh performs argument parsing. a\*b.txt is escaped, so the glob cannot match axb.txt.
+with tempfile.TemporaryDirectory() as tmp2:
+    home2 = os.path.join(tmp2, "home")
+    wd2 = os.path.join(tmp2, "wy")
+    os.makedirs(home2)
+    os.makedirs(wd2)
+    write(os.path.join(home2, ".gitconfig"),
+          "[user]\n\tname = Test\n\temail = test@example.com\n")
+    wy(["init", wd2], tmp2, home2)
+    for n, t in FILES.items():
+        write(os.path.join(wd2, n), t)
+    launcher_sh = (f"import sys; sys.path.insert(0, {REPO!r}); "
+                   "import libwyag; libwyag.main(sys.argv[1:])")
+    cmd = (f"{shlex.quote(sys.executable)} -c {shlex.quote(launcher_sh)} "
+           'add "my file.txt" a\\*b.txt')
+    sh = run(["sh", "-c", cmd], wd2, home2)
+    check("shell: sh-parsed add with escaped glob exits 0", sh.returncode == 0,
+          f"rc={sh.returncode} err={sh.stderr.strip()[-200:]}")
+    _, sh_idx = index_lines(wd2, home2)
+    check("shell: only the named files are staged (axb.txt absent)",
+          names(sh_idx) == sorted(["my file.txt", "a*b.txt"]),
+          f"staged={names(sh_idx)}")
 
 if not results:
     print("zero-case run rejected")
