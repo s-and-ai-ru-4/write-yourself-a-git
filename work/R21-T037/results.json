@@ -1,0 +1,755 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "argv": [
+        "make",
+        "program"
+      ],
+      "cwd": "$REPO",
+      "exit_status": 0,
+      "stdout": "emacs --batch write-yourself-a-git.org -f org-babel-tangle\nemacs --batch write-yourself-a-git.org -f org-babel-tangle\n",
+      "stderr": "Unable to read file \"$REPO/lib/org-html-themes/org/theme-readtheorg-local.setup\"\nUnable to read file \"$REPO/lib/org-html-themes/org/theme-readtheorg-local.setup\"\nCould not read \u2018org-id-locations\u2019 from ~/.emacs.d/.org-id-locations, setting it to nil\nCan\u2019t guess python-indent-offset, using defaults: 4\nCan\u2019t guess python-indent-offset, using defaults: 4\nTangled 93 code blocks from write-yourself-a-git.org\nUnable to read file \"$REPO/lib/org-html-themes/org/theme-readtheorg-local.setup\"\nUnable to read file \"$REPO/lib/org-html-themes/org/theme-readtheorg-local.setup\"\nCould not read \u2018org-id-locations\u2019 from ~/.emacs.d/.org-id-locations, setting it to nil\nCan\u2019t guess python-indent-offset, using defaults: 4\nCan\u2019t guess python-indent-offset, using defaults: 4\nTangled 93 code blocks from write-yourself-a-git.org\n"
+    },
+    {
+      "argv": [
+        "make",
+        "test"
+      ],
+      "cwd": "$REPO",
+      "exit_status": 0,
+      "stdout": "emacs --batch write-yourself-a-git.org -f org-babel-tangle\nemacs --batch write-yourself-a-git.org -f org-babel-tangle\n./wyag-tests.sh\n19 ./wyag-tests.sh working on $TMP/wyag-tests.5t2Jcz\n21 ./wyag-tests.sh Create repos\n25 ./wyag-tests.sh status\n32 ./wyag-tests.sh hash-object\n38 ./wyag-tests.sh hash-object -w\n47 ./wyag-tests.sh cat-file\n55 ./wyag-tests.sh cat-file with long hash\n63 ./wyag-tests.sh Create commit (git only, nothing is tested)\n87 ./wyag-tests.sh cat-file on commit object without indirection\n95 ./wyag-tests.sh cat-file on tree object redirected from commit\n103 ./wyag-tests.sh Add some directories and commits (git only, nothing is tested)\n132 ./wyag-tests.sh ls-tree\n140 ./wyag-tests.sh checkout\n151 ./wyag-tests.sh rev-parse\n164 ./wyag-tests.sh ls-files\n180 ./wyag-tests.sh gitignore\n201 ./wyag-tests.sh THIS WAS A TRIUMPH\n202 ./wyag-tests.sh I'M MAKING A NOTE HERE\n203 ./wyag-tests.sh HUGE SUCCESS\n",
+      "stderr": "Unable to read file \"$REPO/lib/org-html-themes/org/theme-readtheorg-local.setup\"\nUnable to read file \"$REPO/lib/org-html-themes/org/theme-readtheorg-local.setup\"\nCould not read \u2018org-id-locations\u2019 from ~/.emacs.d/.org-id-locations, setting it to nil\nCan\u2019t guess python-indent-offset, using defaults: 4\nCan\u2019t guess python-indent-offset, using defaults: 4\nTangled 93 code blocks from write-yourself-a-git.org\nUnable to read file \"$REPO/lib/org-html-themes/org/theme-readtheorg-local.setup\"\nUnable to read file \"$REPO/lib/org-html-themes/org/theme-readtheorg-local.setup\"\nCould not read \u2018org-id-locations\u2019 from ~/.emacs.d/.org-id-locations, setting it to nil\nCan\u2019t guess python-indent-offset, using defaults: 4\nCan\u2019t guess python-indent-offset, using defaults: 4\nTangled 93 code blocks from write-yourself-a-git.org\nhint: Using 'master' as the name for the initial branch. This default branch name\nhint: will change to \"main\" in Git 3.0. To configure the initial branch name\nhint: to use in all of your new repositories, which will suppress this warning,\nhint: call:\nhint:\nhint: \tgit config --global init.defaultBranch <name>\nhint:\nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint:\nhint: \tgit branch -m <name>\nhint:\nhint: Disable this message with \"git config set advice.defaultBranchName false\"\nUpdated 3 paths from the index\n"
+    },
+    {
+      "argv": [
+        "bash",
+        "-e",
+        "-x",
+        "-c",
+        "set -e\nexample_home=$(mktemp -d)\ntrap 'rm -rf -- \"$example_home\"' EXIT\nexport HOME=\"$example_home\"\nexport XDG_CONFIG_HOME=\"$HOME/.config\"\nexport GIT_CONFIG_GLOBAL=/dev/null\nexport GIT_CONFIG_NOSYSTEM=1\nmkdir -p \"$XDG_CONFIG_HOME/git\"\ncat > \"$XDG_CONFIG_HOME/git/config\" <<'EOF'\n[user]\nname = R21-T037 Example\nemail = r21-t037@example.invalid\nEOF\nmkdir commit-example\ncd commit-example\nwyag init\nprintf 'alpha\\n' > notes.txt\nprintf 'before\\n' > 'second file.txt'\nwyag add notes.txt 'second file.txt'\nwyag commit -m 'Record initial files'\nprintf 'alpha staged\\n' > notes.txt\nwyag add notes.txt\nprintf 'after\\n' > 'second file.txt'\nwyag commit -m 'Update notes only'\ngit show -s --format='%s' HEAD\ngit show HEAD:notes.txt\ngit show HEAD:'second file.txt'\ngit status --short\n"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/sandbox",
+      "exit_status": 0,
+      "stdout": "Update notes only\nalpha staged\nbefore\n M \"second file.txt\"\n",
+      "stderr": "+ set -e\n++ mktemp -d\n+ example_home=$TMP/tmp.I0WyHjUwDH\n+ trap 'rm -rf -- \"$example_home\"' EXIT\n+ export HOME=$TMP/tmp.I0WyHjUwDH\n+ HOME=$TMP/tmp.I0WyHjUwDH\n+ export XDG_CONFIG_HOME=$TMP/tmp.I0WyHjUwDH/.config\n+ XDG_CONFIG_HOME=$TMP/tmp.I0WyHjUwDH/.config\n+ export GIT_CONFIG_GLOBAL=/dev/null\n+ GIT_CONFIG_GLOBAL=/dev/null\n+ export GIT_CONFIG_NOSYSTEM=1\n+ GIT_CONFIG_NOSYSTEM=1\n+ mkdir -p $TMP/tmp.I0WyHjUwDH/.config/git\n+ cat\n+ mkdir commit-example\n+ cd commit-example\n+ wyag init\n+ printf 'alpha\\n'\n+ printf 'before\\n'\n+ wyag add notes.txt 'second file.txt'\n+ wyag commit -m 'Record initial files'\n+ printf 'alpha staged\\n'\n+ wyag add notes.txt\n+ printf 'after\\n'\n+ wyag commit -m 'Update notes only'\n+ git show -s --format=%s HEAD\n+ git show HEAD:notes.txt\n+ git show 'HEAD:second file.txt'\n+ git status --short\n+ rm -rf -- $TMP/tmp.I0WyHjUwDH\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+      "exit_status": 0,
+      "stdout": "e573e9004af4a276686fb753ec1ec683400f3d4d\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+        "cat-file",
+        "commit",
+        "HEAD"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+      "exit_status": 0,
+      "stdout": "tree 75ff94170784239cd6e41f5553c9b9b95d04588c\nparent 27c539b1846bffb897169f3271c3f612ebfcfcc4\nauthor R21-T037 Example <r21-t037@example.invalid> 1796040908 +0530\ncommitter R21-T037 Example <r21-t037@example.invalid> 1796040908 +0530\n\nUpdate notes only\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+        "ls-tree",
+        "-r",
+        "-z",
+        "HEAD"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+      "exit_status": 0,
+      "stdout": "100644 blob cf48de137b40d007a3ca7d6f5ed070ef2657e8d7\tnotes.txt\u0000100644 blob 90be1f3056c4f471f977a28497b8d4b392c55a02\tsecond file.txt\u0000",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+      "exit_status": 0,
+      "stdout": "100644 90be1f3056c4f471f977a28497b8d4b392c55a02 0\tsecond file.txt\u0000100644 cf48de137b40d007a3ca7d6f5ed070ef2657e8d7 0\tnotes.txt\u0000",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+        "status",
+        "--porcelain=v1",
+        "-z"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+      "exit_status": 0,
+      "stdout": " M second file.txt\u0000",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+        "rev-parse",
+        "HEAD^"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+      "exit_status": 0,
+      "stdout": "27c539b1846bffb897169f3271c3f612ebfcfcc4\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+        "show",
+        "HEAD^:notes.txt"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+      "exit_status": 0,
+      "stdout": "alpha\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+        "show",
+        "HEAD^:second file.txt"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+      "exit_status": 0,
+      "stdout": "before\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+        "show-ref",
+        "--head"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+      "exit_status": 0,
+      "stdout": "e573e9004af4a276686fb753ec1ec683400f3d4d HEAD\ne573e9004af4a276686fb753ec1ec683400f3d4d refs/heads/master\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+        "show",
+        "HEAD:notes.txt"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+      "exit_status": 0,
+      "stdout": "alpha staged\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+        "show",
+        "HEAD:second file.txt"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+      "exit_status": 0,
+      "stdout": "before\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/git-reference",
+        "init",
+        "--quiet"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/git-reference",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/git-reference",
+        "config",
+        "user.name",
+        "R21-T037 Example"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/git-reference",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/git-reference",
+        "config",
+        "user.email",
+        "r21-t037@example.invalid"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/git-reference",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/git-reference",
+        "add",
+        "--",
+        "notes.txt",
+        "second file.txt"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/git-reference",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/git-reference",
+        "commit",
+        "--quiet",
+        "--no-gpg-sign",
+        "-m",
+        "Record initial files"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/git-reference",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/git-reference",
+        "add",
+        "--",
+        "notes.txt"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/git-reference",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/git-reference",
+        "commit",
+        "--quiet",
+        "--no-gpg-sign",
+        "-m",
+        "Update notes only"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/git-reference",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/git-reference",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/git-reference",
+      "exit_status": 0,
+      "stdout": "c0328d983551089f81f5d15acf33542f6b961dff\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/git-reference",
+        "cat-file",
+        "commit",
+        "HEAD"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/git-reference",
+      "exit_status": 0,
+      "stdout": "tree 75ff94170784239cd6e41f5553c9b9b95d04588c\nparent 7b0be9c60bb3de0d3db811b33db66c1480b601c4\nauthor R21-T037 Example <r21-t037@example.invalid> 1262300523 +0100\ncommitter R21-T037 Example <r21-t037@example.invalid> 1262300523 +0100\n\nUpdate notes only\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/git-reference",
+        "ls-tree",
+        "-r",
+        "-z",
+        "HEAD"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/git-reference",
+      "exit_status": 0,
+      "stdout": "100644 blob cf48de137b40d007a3ca7d6f5ed070ef2657e8d7\tnotes.txt\u0000100644 blob 90be1f3056c4f471f977a28497b8d4b392c55a02\tsecond file.txt\u0000",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/git-reference",
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/git-reference",
+      "exit_status": 0,
+      "stdout": "100644 cf48de137b40d007a3ca7d6f5ed070ef2657e8d7 0\tnotes.txt\u0000100644 90be1f3056c4f471f977a28497b8d4b392c55a02 0\tsecond file.txt\u0000",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/git-reference",
+        "status",
+        "--porcelain=v1",
+        "-z"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/git-reference",
+      "exit_status": 0,
+      "stdout": " M second file.txt\u0000",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/git-reference",
+        "show-ref",
+        "--head"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/git-reference",
+      "exit_status": 0,
+      "stdout": "c0328d983551089f81f5d15acf33542f6b961dff HEAD\nc0328d983551089f81f5d15acf33542f6b961dff refs/heads/master\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-c",
+        "from datetime import datetime; from libwyag import repo_find,commit_create; commit_create(repo_find(), '0'*40, None, None, datetime.now(), 'missing identity')"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+      "exit_status": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from datetime import datetime; from libwyag import repo_find,commit_create; commit_create(repo_find(), '0'*40, None, None, datetime.now(), 'missing identity')\n                                                                                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"$REPO/libwyag.py\", line 1520, in commit_create\n    raise ValueError(\"commit author identity is not configured\")\nValueError: commit author identity is not configured\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+      "exit_status": 0,
+      "stdout": "e573e9004af4a276686fb753ec1ec683400f3d4d\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+      "exit_status": 0,
+      "stdout": "100644 90be1f3056c4f471f977a28497b8d4b392c55a02 0\tsecond file.txt\u0000100644 cf48de137b40d007a3ca7d6f5ed070ef2657e8d7 0\tnotes.txt\u0000",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+        "status",
+        "--porcelain=v1",
+        "-z"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+      "exit_status": 0,
+      "stdout": " M second file.txt\u0000",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+        "show-ref",
+        "--head"
+      ],
+      "cwd": "$TMP/R21-T037-example-0eefc1vv/sandbox/commit-example",
+      "exit_status": 0,
+      "stdout": "e573e9004af4a276686fb753ec1ec683400f3d4d HEAD\ne573e9004af4a276686fb753ec1ec683400f3d4d refs/heads/master\n",
+      "stderr": ""
+    }
+  ],
+  "documented_commands_executed": [
+    "wyag init",
+    "wyag add notes.txt 'second file.txt'",
+    "wyag commit -m 'Record initial files'",
+    "wyag add notes.txt",
+    "wyag commit -m 'Update notes only'",
+    "git show -s --format=%s HEAD",
+    "git show HEAD:notes.txt",
+    "git show 'HEAD:second file.txt'",
+    "git status --short"
+  ],
+  "native_test_names": [
+    "working on $TMP/wyag-tests.5t2Jcz",
+    "Create repos",
+    "status",
+    "hash-object",
+    "hash-object -w",
+    "cat-file",
+    "cat-file with long hash",
+    "Create commit (git only, nothing is tested)",
+    "cat-file on commit object without indirection",
+    "cat-file on tree object redirected from commit",
+    "Add some directories and commits (git only, nothing is tested)",
+    "ls-tree",
+    "checkout",
+    "rev-parse",
+    "ls-files",
+    "gitignore",
+    "THIS WAS A TRIUMPH",
+    "I'M MAKING A NOTE HERE",
+    "HUGE SUCCESS"
+  ],
+  "cases": [
+    {
+      "name": "make program exit status",
+      "passed": true,
+      "edge_state": false,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "make test exit status",
+      "passed": true,
+      "edge_state": false,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "native test cases executed",
+      "passed": true,
+      "edge_state": false,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "documented shell example succeeds",
+      "passed": true,
+      "edge_state": false,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "documented output matches the example",
+      "passed": true,
+      "edge_state": false,
+      "expected": "Update notes only\nalpha staged\nbefore\n M \"second file.txt\"\n",
+      "actual": "Update notes only\nalpha staged\nbefore\n M \"second file.txt\"\n"
+    },
+    {
+      "name": "documented commands executed",
+      "passed": true,
+      "edge_state": false,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "documented HEAD ref exists",
+      "passed": true,
+      "edge_state": false,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "documented commit has one parent",
+      "passed": true,
+      "edge_state": false,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "documented commit body",
+      "passed": true,
+      "edge_state": false,
+      "expected": "Update notes only\n",
+      "actual": "Update notes only\n"
+    },
+    {
+      "name": "documented parent notes",
+      "passed": true,
+      "edge_state": false,
+      "expected": "alpha\n",
+      "actual": "alpha\n"
+    },
+    {
+      "name": "documented parent second file",
+      "passed": true,
+      "edge_state": false,
+      "expected": "before\n",
+      "actual": "before\n"
+    },
+    {
+      "name": "staged notes are committed",
+      "passed": true,
+      "edge_state": false,
+      "expected": "alpha staged\n",
+      "actual": "alpha staged\n"
+    },
+    {
+      "name": "unstaged second file is excluded",
+      "passed": true,
+      "edge_state": false,
+      "expected": "before\n",
+      "actual": "before\n"
+    },
+    {
+      "name": "unstaged edit remains in worktree",
+      "passed": true,
+      "edge_state": false,
+      "expected": "after\n",
+      "actual": "after\n"
+    },
+    {
+      "name": "staged and unstaged state after commit",
+      "passed": true,
+      "edge_state": true,
+      "expected": {
+        "second file.txt": " M"
+      },
+      "actual": {
+        "second file.txt": " M"
+      }
+    },
+    {
+      "name": "WYAG HEAD ref points to commit",
+      "passed": true,
+      "edge_state": false,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "Git reference repo initialized",
+      "passed": true,
+      "edge_state": false,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "Git reference initial commit succeeds",
+      "passed": true,
+      "edge_state": false,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "Git reference second commit succeeds",
+      "passed": true,
+      "edge_state": false,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "WYAG and Git commit tree match",
+      "passed": true,
+      "edge_state": false,
+      "expected": {
+        "notes.txt": "cf48de137b40d007a3ca7d6f5ed070ef2657e8d7",
+        "second file.txt": "90be1f3056c4f471f977a28497b8d4b392c55a02"
+      },
+      "actual": {
+        "notes.txt": "cf48de137b40d007a3ca7d6f5ed070ef2657e8d7",
+        "second file.txt": "90be1f3056c4f471f977a28497b8d4b392c55a02"
+      }
+    },
+    {
+      "name": "commit object matches after timestamp normalization",
+      "passed": true,
+      "edge_state": false,
+      "expected": "tree 75ff94170784239cd6e41f5553c9b9b95d04588c\nparent <present>\nauthor R21-T037 Example <r21-t037@example.invalid>\ncommitter R21-T037 Example <r21-t037@example.invalid>\n\nUpdate notes only\n",
+      "actual": "tree 75ff94170784239cd6e41f5553c9b9b95d04588c\nparent <present>\nauthor R21-T037 Example <r21-t037@example.invalid>\ncommitter R21-T037 Example <r21-t037@example.invalid>\n\nUpdate notes only\n"
+    },
+    {
+      "name": "index entries match Git",
+      "passed": true,
+      "edge_state": false,
+      "expected": {
+        "notes.txt": [
+          "100644",
+          "cf48de137b40d007a3ca7d6f5ed070ef2657e8d7",
+          "0"
+        ],
+        "second file.txt": [
+          "100644",
+          "90be1f3056c4f471f977a28497b8d4b392c55a02",
+          "0"
+        ]
+      },
+      "actual": {
+        "second file.txt": [
+          "100644",
+          "90be1f3056c4f471f977a28497b8d4b392c55a02",
+          "0"
+        ],
+        "notes.txt": [
+          "100644",
+          "cf48de137b40d007a3ca7d6f5ed070ef2657e8d7",
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "worktree status matches Git",
+      "passed": true,
+      "edge_state": false,
+      "expected": {
+        "second file.txt": " M"
+      },
+      "actual": {
+        "second file.txt": " M"
+      }
+    },
+    {
+      "name": "Git HEAD ref points to commit",
+      "passed": true,
+      "edge_state": false,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "missing identity is rejected with a clear error",
+      "passed": true,
+      "edge_state": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "failed commit leaves HEAD unchanged",
+      "passed": true,
+      "edge_state": false,
+      "expected": "e573e9004af4a276686fb753ec1ec683400f3d4d\n",
+      "actual": "e573e9004af4a276686fb753ec1ec683400f3d4d\n"
+    },
+    {
+      "name": "failed commit leaves index unchanged",
+      "passed": true,
+      "edge_state": false,
+      "expected": {
+        "second file.txt": [
+          "100644",
+          "90be1f3056c4f471f977a28497b8d4b392c55a02",
+          "0"
+        ],
+        "notes.txt": [
+          "100644",
+          "cf48de137b40d007a3ca7d6f5ed070ef2657e8d7",
+          "0"
+        ]
+      },
+      "actual": {
+        "second file.txt": [
+          "100644",
+          "90be1f3056c4f471f977a28497b8d4b392c55a02",
+          "0"
+        ],
+        "notes.txt": [
+          "100644",
+          "cf48de137b40d007a3ca7d6f5ed070ef2657e8d7",
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "failed commit leaves status unchanged",
+      "passed": true,
+      "edge_state": false,
+      "expected": {
+        "second file.txt": " M"
+      },
+      "actual": {
+        "second file.txt": " M"
+      }
+    },
+    {
+      "name": "failed commit leaves refs unchanged",
+      "passed": true,
+      "edge_state": false,
+      "expected": "e573e9004af4a276686fb753ec1ec683400f3d4d HEAD\ne573e9004af4a276686fb753ec1ec683400f3d4d refs/heads/master\n",
+      "actual": "e573e9004af4a276686fb753ec1ec683400f3d4d HEAD\ne573e9004af4a276686fb753ec1ec683400f3d4d refs/heads/master\n"
+    },
+    {
+      "name": "at least one successful assertion",
+      "passed": true,
+      "edge_state": false,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "at least one documented edge assertion",
+      "passed": true,
+      "edge_state": true,
+      "expected": true,
+      "actual": true
+    }
+  ],
+  "failure_names": [],
+  "assertion_counts": {
+    "total": 31,
+    "passed": 31,
+    "failed": 0
+  }
+}

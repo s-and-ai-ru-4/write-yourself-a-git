@@ -1,0 +1,46 @@
+{
+  "documented_example_commands": [
+    "set -e",
+    "example_home=$(mktemp -d)",
+    "trap 'rm -rf -- \"$example_home\"' EXIT",
+    "export HOME=\"$example_home\"",
+    "export XDG_CONFIG_HOME=\"$HOME/.config\"",
+    "export GIT_CONFIG_GLOBAL=/dev/null",
+    "export GIT_CONFIG_NOSYSTEM=1",
+    "mkdir -p \"$XDG_CONFIG_HOME/git\"",
+    "cat > \"$XDG_CONFIG_HOME/git/config\" <<'EOF'",
+    "[user]",
+    "name = R21-T037 Example",
+    "email = r21-t037@example.invalid",
+    "EOF",
+    "mkdir commit-example",
+    "cd commit-example",
+    "wyag init",
+    "printf 'alpha\\n' > notes.txt",
+    "printf 'before\\n' > 'second file.txt'",
+    "wyag add notes.txt 'second file.txt'",
+    "wyag commit -m 'Record initial files'",
+    "printf 'alpha staged\\n' > notes.txt",
+    "wyag add notes.txt",
+    "printf 'after\\n' > 'second file.txt'",
+    "wyag commit -m 'Update notes only'",
+    "git show -s --format='%s' HEAD",
+    "git show HEAD:notes.txt",
+    "git show HEAD:'second file.txt'",
+    "git status --short"
+  ],
+  "fixture": {
+    "notes.txt": [
+      "alpha\n",
+      "alpha staged\n"
+    ],
+    "second file.txt": [
+      "before\n",
+      "after\n"
+    ]
+  },
+  "expected_final_status": {
+    "second file.txt": " M"
+  },
+  "normalization": "Compare tree ids, identity, parent presence, message, index, and status; normalize author/committer timestamps and parent hashes across repos."
+}

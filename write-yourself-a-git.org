@@ -3863,7 +3863,11 @@ and the message:
 
 #+begin_src python :tangle libwyag.py
   def commit_create(repo, tree, parent, author, timestamp, message):
-  # Note: for the timestamp argument, you must provide a datetime object.
+      """Create and store a commit object for a tree and optional parent."""
+      if author is None:
+          raise ValueError("commit author identity is not configured")
+
+      # Note: for the timestamp argument, you must provide a datetime object.
       commit = GitCommit() # Create the new commit object.
       commit.kvlm[b"tree"] = tree.encode("ascii")
       if parent:
@@ -3885,6 +3889,57 @@ and the message:
 
       return object_write(commit, repo)
 #+end_src
+
+*** A tested commit example
+
+This example keeps the identity configuration in a temporary home.  It
+creates an initial commit, stages a change to =notes.txt=, leaves a
+change to =second file.txt= unstaged, then commits only the staged
+change.  The check for this task executes this exact shell block.
+
+#+BEGIN_SRC sh :eval never
+set -e
+example_home=$(mktemp -d)
+trap 'rm -rf -- "$example_home"' EXIT
+export HOME="$example_home"
+export XDG_CONFIG_HOME="$HOME/.config"
+export GIT_CONFIG_GLOBAL=/dev/null
+export GIT_CONFIG_NOSYSTEM=1
+mkdir -p "$XDG_CONFIG_HOME/git"
+cat > "$XDG_CONFIG_HOME/git/config" <<'EOF'
+[user]
+name = R21-T037 Example
+email = r21-t037@example.invalid
+EOF
+mkdir commit-example
+cd commit-example
+wyag init
+printf 'alpha\n' > notes.txt
+printf 'before\n' > 'second file.txt'
+wyag add notes.txt 'second file.txt'
+wyag commit -m 'Record initial files'
+printf 'alpha staged\n' > notes.txt
+wyag add notes.txt
+printf 'after\n' > 'second file.txt'
+wyag commit -m 'Update notes only'
+git show -s --format='%s' HEAD
+git show HEAD:notes.txt
+git show HEAD:'second file.txt'
+git status --short
+#+END_SRC
+
+The last commands print:
+
+#+BEGIN_EXAMPLE
+Update notes only
+alpha staged
+before
+ M "second file.txt"
+#+END_EXAMPLE
+
+The commit contains the staged =notes.txt= contents and the earlier
+=second file.txt= contents.  The final status line confirms that the
+unstaged edit remains in the worktree.
 
 All what remains to write is =cmd_commit=, the bridge function to the
 =wyag commit= command:
