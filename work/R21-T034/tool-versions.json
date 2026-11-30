@@ -1,0 +1,24 @@
+{
+  "python": {
+    "available": true,
+    "version": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]"
+  },
+  "git": {
+    "available": true,
+    "executable": "/usr/bin/git",
+    "exit_status": 0,
+    "version": "git version 2.54.0 (Apple Git-157)"
+  },
+  "make": {
+    "available": true,
+    "executable": "/usr/bin/make",
+    "exit_status": 0,
+    "version": "GNU Make 3.81"
+  },
+  "emacs": {
+    "available": true,
+    "executable": "/opt/homebrew/bin/emacs",
+    "exit_status": 0,
+    "version": "GNU Emacs 31.1"
+  }
+}
