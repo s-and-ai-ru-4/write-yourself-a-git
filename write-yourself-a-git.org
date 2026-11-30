@@ -2108,6 +2108,28 @@ stupid recursive function to collect refs and return them as a dict:
       return ret
 #+END_SRC
 
+Here is a complete usage example showing setup, invoking =ref_list=
+(and =wyag show-ref=), expected output, and state verification against
+standard =git show-ref=:
+
+#+BEGIN_EXAMPLE
+  # 1. Setup a repository with a commit and branch reference
+  $ mkdir demo && cd demo && wyag init .
+  $ printf 'alpha\n' > notes.txt
+  $ git add notes.txt
+  $ git commit -m "Initial commit"
+
+  # 2. Invoke ref_list from Python and via wyag show-ref
+  $ python3 -c 'import libwyag; r = libwyag.repo_find(); print(libwyag.ref_list(r))'
+  {'heads': {'master': '<40-char-commit-sha>'}, 'tags': {}}
+  $ wyag show-ref
+  <40-char-commit-sha> refs/heads/master
+
+  # 3. Verify state matches Git CLI without mutating refs
+  $ git show-ref
+  <40-char-commit-sha> refs/heads/master
+#+END_EXAMPLE
+
 And, as usual, a subparser, a bridge, and a (recursive) worker function:
 
 #+BEGIN_SRC python :tangle libwyag.py

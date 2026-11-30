@@ -1,0 +1,108 @@
+{
+  "task": "R21-T045",
+  "item": "ref_list",
+  "cases": [
+    {
+      "name": "native_wyag_tests_sh",
+      "result": {
+        "args": [
+          "./wyag-tests.sh"
+        ],
+        "returncode": 0,
+        "stdout": "18 ./wyag-tests.sh working on /tmp/wyag-tests\n20 ./wyag-tests.sh Create repos\n24 ./wyag-tests.sh status\n31 ./wyag-tests.sh hash-object\n37 ./wyag-tests.sh hash-object -w\n46 ./wyag-tests.sh cat-file\n54 ./wyag-tests.sh cat-file with long hash\n62 ./wyag-tests.sh Create commit (git only, nothing is tested)\n86 ./wyag-tests.sh cat-file on commit object without indirection\n94 ./wyag-tests.sh cat-file on tree object redirected from commit\n102 ./wyag-tests.sh Add some directories and commits (git only, nothing is tested)\n131 ./wyag-tests.sh ls-tree\n139 ./wyag-tests.sh checkout\n150 ./wyag-tests.sh rev-parse\n163 ./wyag-tests.sh ls-files\n179 ./wyag-tests.sh gitignore\n200 ./wyag-tests.sh show-ref / ref_list\n209 ./wyag-tests.sh THIS WAS A TRIUMPH\n210 ./wyag-tests.sh I'M MAKING A NOTE HERE\n211 ./wyag-tests.sh HUGE SUCCESS\n",
+        "stderr": "hint: Using 'master' as the name for the initial branch. This default branch name\nhint: will change to \"main\" in Git 3.0. To configure the initial branch name\nhint: to use in all of your new repositories, which will suppress this warning,\nhint: call:\nhint:\nhint: \tgit config --global init.defaultBranch <name>\nhint:\nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint:\nhint: \tgit branch -m <name>\nhint:\nhint: Disable this message with \"git config set advice.defaultBranchName false\"\nUpdated 3 paths from the index\n"
+      },
+      "passed": true
+    },
+    {
+      "name": "ref_list_success_and_state_comparison",
+      "inputs": {
+        "notes.txt": "alpha\n (then staged update)",
+        "second file.txt": "beta\n (then unstaged update)"
+      },
+      "expected": {
+        "ref_list": {
+          "heads": {
+            "master": "845b223d950f1829f87613d419491666d17fac52"
+          },
+          "tags": {}
+        },
+        "show_ref_stdout": "845b223d950f1829f87613d419491666d17fac52 refs/heads/master\n"
+      },
+      "actual": {
+        "ref_list": {
+          "heads": {
+            "master": "845b223d950f1829f87613d419491666d17fac52"
+          },
+          "tags": {}
+        },
+        "wyag_show_ref": {
+          "args": [
+            "/Users/bhumilchoudhary/Desktop/write-yourself-a-git/wyag",
+            "show-ref"
+          ],
+          "returncode": 0,
+          "stdout": "845b223d950f1829f87613d419491666d17fac52 refs/heads/master\n",
+          "stderr": ""
+        },
+        "wyag_ls_files": [
+          "notes.txt",
+          "second file.txt"
+        ]
+      },
+      "before_state": {
+        "objects": [
+          "28/c91554fc081401c4df62299b148248bb96f49d",
+          "4a/58007052a65fbc2fc3f910f2855f45a4058e74",
+          "65/b2df87f7df3aeedef04be96703e55ac19c2cfb",
+          "84/5b223d950f1829f87613d419491666d17fac52",
+          "d8/d8049e8f63a1a9350f8e59e33784dfe759db09"
+        ],
+        "refs": {
+          "refs/heads/master": "845b223d950f1829f87613d419491666d17fac52"
+        },
+        "index_sha256": "1792d1b0c9c65ec568780fca1bc1950f5496a1efe2762be3ee168ac7c96a314a"
+      },
+      "after_state": {
+        "objects": [
+          "28/c91554fc081401c4df62299b148248bb96f49d",
+          "4a/58007052a65fbc2fc3f910f2855f45a4058e74",
+          "65/b2df87f7df3aeedef04be96703e55ac19c2cfb",
+          "84/5b223d950f1829f87613d419491666d17fac52",
+          "d8/d8049e8f63a1a9350f8e59e33784dfe759db09"
+        ],
+        "refs": {
+          "refs/heads/master": "845b223d950f1829f87613d419491666d17fac52"
+        },
+        "index_sha256": "1792d1b0c9c65ec568780fca1bc1950f5496a1efe2762be3ee168ac7c96a314a"
+      },
+      "passed": true
+    },
+    {
+      "name": "ref_list_missing_refs_dir_edge_failure",
+      "inputs": {
+        "deleted_path": ".git/refs"
+      },
+      "expected": {
+        "returncode_nonzero": true,
+        "error_contains": "TypeError"
+      },
+      "actual": {
+        "args": [
+          "/Users/bhumilchoudhary/Desktop/write-yourself-a-git/wyag",
+          "show-ref"
+        ],
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/Users/bhumilchoudhary/Desktop/write-yourself-a-git/wyag\", line 4, in <module>\n    libwyag.main()\n    ~~~~~~~~~~~~^^\n  File \"/Users/bhumilchoudhary/Desktop/write-yourself-a-git/libwyag.py\", line 64, in main\n    case \"show-ref\"     : cmd_show_ref(args)\n                          ~~~~~~~~~~~~^^^^^^\n  File \"/Users/bhumilchoudhary/Desktop/write-yourself-a-git/libwyag.py\", line 670, in cmd_show_ref\n    refs = ref_list(repo)\n  File \"/Users/bhumilchoudhary/Desktop/write-yourself-a-git/libwyag.py\", line 658, in ref_list\n    can = os.path.join(path, f)\n  File \"<frozen posixpath>\", line 77, in join\nTypeError: expected str, bytes or os.PathLike object, not NoneType\n"
+      },
+      "passed": true
+    }
+  ],
+  "tool_versions": {
+    "python3": "Python 3.14.7",
+    "git": "git version 2.55.0",
+    "make": "GNU Make 3.81",
+    "emacs": "GNU Emacs 31.1"
+  }
+}

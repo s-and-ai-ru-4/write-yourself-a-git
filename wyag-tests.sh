@@ -197,6 +197,15 @@ cmp file1 file2
 
 
 
+step "show-ref / ref_list"
+cd left
+"$wyag" show-ref > ../file1
+PYTHONPATH="$(dirname "$wyag")" python3 -c 'import libwyag; r = libwyag.repo_find(); refs = libwyag.ref_list(r); assert "heads" in refs and isinstance(refs["heads"], dict)'
+cd ../right
+git show-ref > ../file2
+cd ..
+cmp file1 file2
+
 step THIS WAS A TRIUMPH
 step "I'M MAKING A NOTE HERE"
 step "HUGE SUCCESS"
