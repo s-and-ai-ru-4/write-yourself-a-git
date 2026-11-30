@@ -1,0 +1,45 @@
+{
+  "task": "R21-T054",
+  "item": "index_read",
+  "tool_versions": {
+    "python": "3.14.7",
+    "git": "git version 2.55.0",
+    "emacs": "GNU Emacs 31.1"
+  },
+  "results": [
+    {
+      "case": "native_wyag_tests",
+      "command": "./wyag-tests.sh",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "case": "index_read_empty_repo",
+      "expected_entries": 0,
+      "actual_entries": 0,
+      "passed": true
+    },
+    {
+      "case": "index_read_preserves_spaces_and_wildcards",
+      "expected": [
+        "notes.txt",
+        "space file.txt",
+        "wild*.txt"
+      ],
+      "actual": [
+        "notes.txt",
+        "space file.txt",
+        "wild*.txt"
+      ],
+      "unrelated_excluded": true,
+      "passed": true
+    },
+    {
+      "case": "cli_add_missing_wildcard_fails_safely",
+      "command": "wyag add 'missing*.txt'",
+      "exit_code": 1,
+      "index_unchanged": true,
+      "passed": true
+    }
+  ]
+}

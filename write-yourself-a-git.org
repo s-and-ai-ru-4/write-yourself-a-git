@@ -2705,6 +2705,9 @@ produce more elegant code in C than in Python…)
 
 #+BEGIN_SRC python :tangle libwyag.py
   def index_read(repo):
+      """Parse `.git/index` (version 2) into a GitIndex, preserving exact
+      UTF-8 entry paths (including spaces and literal wildcard characters)
+      without shell expansion.  Returns an empty GitIndex if missing."""
       index_file = repo_file(repo, "index")
 
       # New repositories have no index!

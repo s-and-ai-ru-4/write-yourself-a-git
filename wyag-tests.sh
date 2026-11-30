@@ -168,6 +168,23 @@ git ls-files > ../file2
 cd ..
 cmp file1 file2
 
+step "ls-files / index_read path quoting"
+cd left
+echo "s" > "space file.txt"
+echo "w" > "wild*.txt"
+echo "u" > "wild_unrelated.txt"
+git add -- "space file.txt" "wild*.txt"
+"$wyag" ls-files > ../file1
+cd ../right
+echo "s" > "space file.txt"
+echo "w" > "wild*.txt"
+echo "u" > "wild_unrelated.txt"
+git add -- "space file.txt" "wild*.txt"
+git ls-files > ../file2
+cd ..
+cmp file1 file2
+! grep -q "wild_unrelated.txt" file1
+
 gitignore_prepare() {
     mkdir -p a/b/c/
     echo "!*.txt" > a/b/c/.gitignore
