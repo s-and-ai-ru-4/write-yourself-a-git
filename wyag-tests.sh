@@ -197,6 +197,9 @@ cmp file1 file2
 
 
 
+step "repo_file focused check"
+PYTHONPATH="$(dirname "$wyag")" python3 -c "import libwyag; assert libwyag.check_repo_file() is True"
+
 step THIS WAS A TRIUMPH
 step "I'M MAKING A NOTE HERE"
 step "HUGE SUCCESS"

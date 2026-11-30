@@ -1,0 +1,112 @@
+{
+  "task": "R21-T047",
+  "item": "repo_file",
+  "cases": [
+    {
+      "name": "native_wyag_tests_sh_with_repo_file_check",
+      "result": {
+        "args": [
+          "./wyag-tests.sh"
+        ],
+        "returncode": 0,
+        "stdout": "18 ./wyag-tests.sh working on /tmp/wyag-tests\n20 ./wyag-tests.sh Create repos\n24 ./wyag-tests.sh status\n31 ./wyag-tests.sh hash-object\n37 ./wyag-tests.sh hash-object -w\n46 ./wyag-tests.sh cat-file\n54 ./wyag-tests.sh cat-file with long hash\n62 ./wyag-tests.sh Create commit (git only, nothing is tested)\n86 ./wyag-tests.sh cat-file on commit object without indirection\n94 ./wyag-tests.sh cat-file on tree object redirected from commit\n102 ./wyag-tests.sh Add some directories and commits (git only, nothing is tested)\n131 ./wyag-tests.sh ls-tree\n139 ./wyag-tests.sh checkout\n150 ./wyag-tests.sh rev-parse\n163 ./wyag-tests.sh ls-files\n179 ./wyag-tests.sh gitignore\n200 ./wyag-tests.sh repo_file focused check\n203 ./wyag-tests.sh THIS WAS A TRIUMPH\n204 ./wyag-tests.sh I'M MAKING A NOTE HERE\n205 ./wyag-tests.sh HUGE SUCCESS\n",
+        "stderr": "hint: Using 'master' as the name for the initial branch. This default branch name\nhint: will change to \"main\" in Git 3.0. To configure the initial branch name\nhint: to use in all of your new repositories, which will suppress this warning,\nhint: call:\nhint:\nhint: \tgit config --global init.defaultBranch <name>\nhint:\nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint:\nhint: \tgit branch -m <name>\nhint:\nhint: Disable this message with \"git config set advice.defaultBranchName false\"\nUpdated 3 paths from the index\n"
+      },
+      "passed": true
+    },
+    {
+      "name": "repo_file_repeatable_check_and_git_state",
+      "inputs": {
+        "missing_call": [
+          "refs",
+          "remotes",
+          "origin",
+          "HEAD",
+          {
+            "mkdir": false
+          }
+        ],
+        "mkdir_call": [
+          "refs",
+          "remotes",
+          "origin",
+          "HEAD",
+          {
+            "mkdir": true
+          }
+        ]
+      },
+      "expected": {
+        "missing_ref": null,
+        "created_ref": "/private/var/folders/5w/d7jqd49x35dgv6q462sdz7d00000gn/T/r21_t047_isolated_wwtogtev/sample_repo/.git/refs/remotes/origin/HEAD",
+        "standalone_stdout": "OK",
+        "temp_cleanup": true
+      },
+      "actual": {
+        "missing_ref": null,
+        "created_ref": "/private/var/folders/5w/d7jqd49x35dgv6q462sdz7d00000gn/T/r21_t047_isolated_wwtogtev/sample_repo/.git/refs/remotes/origin/HEAD",
+        "standalone_result": {
+          "args": [
+            "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+            "-c",
+            "import libwyag; assert libwyag.check_repo_file() is True; print('OK')"
+          ],
+          "returncode": 0,
+          "stdout": "OK\n",
+          "stderr": ""
+        },
+        "git_status_short": "M  notes.txt\n M \"second file.txt\"\n"
+      },
+      "before_state": {
+        "objects": [
+          "05/a0c5c2ba9a21586c051bb2ca6e81a7048b0e6b",
+          "28/c91554fc081401c4df62299b148248bb96f49d",
+          "4a/58007052a65fbc2fc3f910f2855f45a4058e74",
+          "65/b2df87f7df3aeedef04be96703e55ac19c2cfb",
+          "d8/f02a38c997f96ae9136cc7daefb944830e68da"
+        ],
+        "refs": {
+          "refs/heads/master": "05a0c5c2ba9a21586c051bb2ca6e81a7048b0e6b"
+        },
+        "index_sha256": "3f177b9c78ee176a0a70ccf4f68cf34558ef166dae796057de2ba4fac1920c27"
+      },
+      "after_state": {
+        "objects": [
+          "05/a0c5c2ba9a21586c051bb2ca6e81a7048b0e6b",
+          "28/c91554fc081401c4df62299b148248bb96f49d",
+          "4a/58007052a65fbc2fc3f910f2855f45a4058e74",
+          "65/b2df87f7df3aeedef04be96703e55ac19c2cfb",
+          "d8/f02a38c997f96ae9136cc7daefb944830e68da"
+        ],
+        "refs": {
+          "refs/heads/master": "05a0c5c2ba9a21586c051bb2ca6e81a7048b0e6b"
+        },
+        "index_sha256": "3f177b9c78ee176a0a70ccf4f68cf34558ef166dae796057de2ba4fac1920c27"
+      },
+      "passed": true
+    },
+    {
+      "name": "repo_file_blocked_parent_dir_edge_failure",
+      "inputs": {
+        "path": [
+          "not_a_dir_blocker",
+          "child"
+        ],
+        "mkdir": true
+      },
+      "expected": {
+        "raises_containing": "Not a directory"
+      },
+      "actual": {
+        "error": "Exception: Not a directory /private/var/folders/5w/d7jqd49x35dgv6q462sdz7d00000gn/T/r21_t047_isolated_wwtogtev/sample_repo/.git/not_a_dir_blocker"
+      },
+      "passed": true
+    }
+  ],
+  "tool_versions": {
+    "python3": "Python 3.14.7",
+    "git": "git version 2.55.0",
+    "make": "GNU Make 3.81",
+    "emacs": "GNU Emacs 31.1"
+  }
+}

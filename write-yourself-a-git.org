@@ -499,6 +499,43 @@ directories up to the last component.
           return path
       else:
           return None
+
+  def check_repo_file():
+      """Repeatable, isolated self-check entry point for repo_file()."""
+      import tempfile
+      with tempfile.TemporaryDirectory(prefix="wyag_repo_file_check_") as tmpdir:
+          gitdir = os.path.join(tmpdir, ".git")
+          os.makedirs(gitdir)
+
+          class _MinimalRepo:
+              pass
+
+          repo = _MinimalRepo()
+          repo.worktree = tmpdir
+          repo.gitdir = gitdir
+
+          # 1. Non-existent parent directory with mkdir=False returns None
+          missing = repo_file(repo, "refs", "remotes", "origin", "HEAD", mkdir=False)
+          assert missing is None, f"Expected None when parent dir missing, got {missing}"
+
+          # 2. Creating parent directories with mkdir=True returns target file path without creating the file
+          created = repo_file(repo, "refs", "remotes", "origin", "HEAD", mkdir=True)
+          expected = os.path.join(gitdir, "refs", "remotes", "origin", "HEAD")
+          assert created == expected, f"Expected {expected}, got {created}"
+          assert os.path.isdir(os.path.dirname(expected)), "Parent directories were not created"
+          assert not os.path.exists(expected), "repo_file must not create the leaf file itself"
+
+          # 3. Failure propagation when a file blocks a parent directory component
+          blocker = os.path.join(gitdir, "blocked")
+          with open(blocker, "w", encoding="utf-8") as fd:
+              fd.write("not-a-dir\n")
+          try:
+              repo_file(repo, "blocked", "leaf", mkdir=True)
+          except Exception as exc:
+              assert "Not a directory" in str(exc), f"Unexpected error: {exc}"
+          else:
+              raise AssertionError("Expected exception when parent path is a regular file")
+      return True
 #+END_SRC
 
 (Second and last note on syntax: because the star in =*path= makes the
