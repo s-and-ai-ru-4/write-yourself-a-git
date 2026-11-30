@@ -1,0 +1,36 @@
+{
+  "task_id": "R21-T044",
+  "symbol": "repo_create",
+  "timestamp_utc": "2026-11-29T14:04:59.762420+00:00",
+  "passed": true,
+  "cases": [
+    {
+      "name": "success_docstring_and_new_path",
+      "status": "PASS",
+      "exit_code": 0,
+      "details": {
+        "doctest_attempted": 2,
+        "doctest_failed": 0,
+        "git_rev_parse": "true"
+      }
+    },
+    {
+      "name": "success_existing_empty_dir_and_cli_parity",
+      "status": "PASS",
+      "exit_code": 0,
+      "details": {
+        "wyag_init_exit": 0
+      }
+    },
+    {
+      "name": "failure_not_dir_and_non_empty_gitdir",
+      "status": "PASS",
+      "exit_code": 1,
+      "details": {
+        "not_a_directory_error": "/var/folders/5w/d7jqd49x35dgv6q462sdz7d00000gn/T/tmpc60bcxfm/not-a-dir is not a directory!",
+        "not_empty_error": "/var/folders/5w/d7jqd49x35dgv6q462sdz7d00000gn/T/tmpc60bcxfm/already-init is not empty!",
+        "wyag_init_file_exit": 1
+      }
+    }
+  ]
+}

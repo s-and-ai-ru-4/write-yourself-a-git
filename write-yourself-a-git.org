@@ -520,7 +520,18 @@ create if doesn't already exist) and create the *git directory* inside
 
 #+BEGIN_SRC python :tangle libwyag.py
   def repo_create(path):
-      """Create a new repository at path."""
+      """Create a new repository at path.
+
+      Usage example:
+          >>> import os, tempfile
+          >>> with tempfile.TemporaryDirectory() as tmp:
+          ...     repo = repo_create(os.path.join(tmp, "demo"))
+          ...     (os.path.isdir(repo.gitdir), os.path.isfile(os.path.join(repo.gitdir, "HEAD")))
+          (True, True)
+
+      Raises Exception if ``path`` exists and is not a directory, or if
+      ``path/.git`` already exists and is non-empty.
+      """
 
       repo = GitRepository(path, True)
 
