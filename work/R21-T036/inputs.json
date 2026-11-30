@@ -1,0 +1,18 @@
+{
+  "fixture": {
+    "notes.txt": "alpha\n",
+    "second file.txt": "before\n",
+    "nested/inside.txt": "nested tree leaf\n"
+  },
+  "staged_change": {
+    "notes.txt": "alpha staged\n"
+  },
+  "unstaged_change": {
+    "second file.txt": "after\n"
+  },
+  "characterization": [
+    "flatten HEAD recursively and compare path-to-blob ids with git ls-tree",
+    "empty tree maps to an empty dictionary",
+    "missing tree object fails without changing index, refs, or worktree"
+  ]
+}

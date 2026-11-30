@@ -3224,15 +3224,19 @@ sorry about that :)
           # first few bytes)
           is_subtree = leaf.mode.startswith(b'04')
 
-          # Depending on the type, we either store the path (if it's a
-          # blob, so a regular file), or recurse (if it's another tree,
-          # so a subdir)
           if is_subtree:
               ret.update(tree_to_dict(repo, leaf.sha, full_path))
-          else:
-              ret[full_path] = leaf.sha
+              continue
+
+          # Non-tree entries are leaves, so record their full path and
+          # object id without another recursive call.
+          ret[full_path] = leaf.sha
       return ret
 #+end_src
+
+The recursive case is limited to tree entries.  A file entry is a leaf
+in this walk, so we add its full path and object id directly.  The
+focused check compares both cases with Git's recursive tree listing.
 
 And the command itself:
 
