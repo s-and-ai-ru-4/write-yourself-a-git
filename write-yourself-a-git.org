@@ -1327,6 +1327,9 @@ dead, lookup "graphviz online" in your favorite search engine)
       print("}")
 
   def log_graphviz(repo, sha, seen):
+      """Print Graphviz edges and nodes reachable from commit sha.
+      Requires (repo, sha, seen) where seen is a set of visited SHAs;
+      the CLI entrypoint `wyag log [commit]` defaults commit to HEAD."""
 
       if sha in seen:
           return

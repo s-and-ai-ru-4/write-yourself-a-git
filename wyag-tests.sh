@@ -160,6 +160,18 @@ git rev-parse 8a617  >> ../file2
 cd ..
 cmp file1 file2
 
+step log argument boundaries
+cd left
+"$wyag" log > ../file1
+"$wyag" log HEAD > ../file2
+cmp ../file1 ../file2
+set +e
+"$wyag" log HEAD extra_arg > /dev/null 2>&1
+rc_extra=$?
+set -e
+test "$rc_extra" -ne 0
+cd ..
+
 step "ls-files "
 cd left
 "$wyag" ls-files > ../file1

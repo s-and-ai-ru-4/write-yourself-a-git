@@ -1,0 +1,45 @@
+{
+  "task": "R21-T052",
+  "item": "log_graphviz",
+  "tool_versions": {
+    "python": "3.14.7",
+    "git": "git version 2.55.0",
+    "emacs": "GNU Emacs 31.1"
+  },
+  "results": [
+    {
+      "case": "native_wyag_tests",
+      "command": "./wyag-tests.sh",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "case": "cli_log_minimum_no_args",
+      "command": "wyag log",
+      "exit_code": 0,
+      "expected_commits": [
+        "adcb47bc297250909bdfb391a9d3d283f67c6e97",
+        "1494ad5f562b11aea1ae9e3a29b2267677bcd911"
+      ],
+      "passed": true
+    },
+    {
+      "case": "log_graphviz_optional_commit_arg",
+      "args": [
+        "repo",
+        "1494ad5f562b11aea1ae9e3a29b2267677bcd911",
+        "set()"
+      ],
+      "cli_command": "wyag log 1494ad5f562b11aea1ae9e3a29b2267677bcd911",
+      "seen_count": 2,
+      "passed": true
+    },
+    {
+      "case": "log_graphviz_invalid_args",
+      "cli_command": "wyag log HEAD extra",
+      "cli_exit_code": 2,
+      "python_exception": "TypeError",
+      "passed": true
+    }
+  ]
+}
