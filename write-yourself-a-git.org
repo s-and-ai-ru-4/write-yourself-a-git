@@ -2703,6 +2703,12 @@ that share the same byte.
 built in O(n) time in most cases.  This kind of approach tends to
 produce more elegant code in C than in Python…)
 
+If =index_read= fails with =AssertionError: wyag only supports index file version 2=,
+the repository's =.git/index= was written in index format v3 or v4 (for example
+when sparse-checkout or =index.version=4= is enabled in Git).  You can inspect the
+header bytes or convert the index back to v2 with =git update-index --index-version 2=
+before re-running =wyag ls-files= or =wyag status=.
+
 #+BEGIN_SRC python :tangle libwyag.py
   def index_read(repo):
       index_file = repo_file(repo, "index")
@@ -2716,9 +2722,12 @@ produce more elegant code in C than in Python…)
 
       header = raw[:12]
       signature = header[:4]
-      assert signature == b"DIRC" # Stands for "DirCache"
+      assert signature == b"DIRC", f"Invalid index signature {signature!r}; expected b'DIRC' (corrupt .git/index)"
       version = int.from_bytes(header[4:8], "big")
-      assert version == 2, "wyag only supports index file version 2"
+      assert version == 2, (
+          f"wyag only supports index file version 2 (got version {version}); "
+          "run 'git update-index --index-version 2' to convert .git/index"
+      )
       count = int.from_bytes(header[8:12], "big")
 
       entries = list()

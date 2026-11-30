@@ -197,6 +197,17 @@ cmp file1 file2
 
 
 
+step "index_read failure branch and recovery"
+cd left
+git update-index --index-version 4
+if "$wyag" ls-files >/dev/null 2>&1; then
+    echo "Expected wyag ls-files to fail on index version 4"
+    exit 1
+fi
+git update-index --index-version 2
+"$wyag" ls-files >/dev/null
+cd ..
+
 step THIS WAS A TRIUMPH
 step "I'M MAKING A NOTE HERE"
 step "HUGE SUCCESS"

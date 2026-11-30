@@ -1,0 +1,147 @@
+{
+  "task": "R21-T048",
+  "item": "index_read",
+  "cases": [
+    {
+      "name": "native_wyag_tests_sh_with_index_read_failure_recovery",
+      "result": {
+        "args": [
+          "./wyag-tests.sh"
+        ],
+        "returncode": 0,
+        "stdout": "18 ./wyag-tests.sh working on /tmp/wyag-tests\n20 ./wyag-tests.sh Create repos\n24 ./wyag-tests.sh status\n31 ./wyag-tests.sh hash-object\n37 ./wyag-tests.sh hash-object -w\n46 ./wyag-tests.sh cat-file\n54 ./wyag-tests.sh cat-file with long hash\n62 ./wyag-tests.sh Create commit (git only, nothing is tested)\n86 ./wyag-tests.sh cat-file on commit object without indirection\n94 ./wyag-tests.sh cat-file on tree object redirected from commit\n102 ./wyag-tests.sh Add some directories and commits (git only, nothing is tested)\n131 ./wyag-tests.sh ls-tree\n139 ./wyag-tests.sh checkout\n150 ./wyag-tests.sh rev-parse\n163 ./wyag-tests.sh ls-files\n179 ./wyag-tests.sh gitignore\n200 ./wyag-tests.sh index_read failure branch and recovery\n211 ./wyag-tests.sh THIS WAS A TRIUMPH\n212 ./wyag-tests.sh I'M MAKING A NOTE HERE\n213 ./wyag-tests.sh HUGE SUCCESS\n",
+        "stderr": "hint: Using 'master' as the name for the initial branch. This default branch name\nhint: will change to \"main\" in Git 3.0. To configure the initial branch name\nhint: to use in all of your new repositories, which will suppress this warning,\nhint: call:\nhint:\nhint: \tgit config --global init.defaultBranch <name>\nhint:\nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint:\nhint: \tgit branch -m <name>\nhint:\nhint: Disable this message with \"git config set advice.defaultBranchName false\"\nUpdated 3 paths from the index\n"
+      },
+      "passed": true
+    },
+    {
+      "name": "index_read_version_4_failure_branch",
+      "inputs": {
+        "index_version": 4,
+        "command": [
+          "/Users/bhumilchoudhary/Desktop/write-yourself-a-git/wyag",
+          "ls-files"
+        ]
+      },
+      "expected": {
+        "returncode_nonzero": true,
+        "diagnostic_substring": "wyag only supports index file version 2 (got version 4)"
+      },
+      "actual": {
+        "args": [
+          "/Users/bhumilchoudhary/Desktop/write-yourself-a-git/wyag",
+          "ls-files"
+        ],
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/Users/bhumilchoudhary/Desktop/write-yourself-a-git/wyag\", line 4, in <module>\n    libwyag.main()\n    ~~~~~~~~~~~~^^\n  File \"/Users/bhumilchoudhary/Desktop/write-yourself-a-git/libwyag.py\", line 60, in main\n    case \"ls-files\"     : cmd_ls_files(args)\n                          ~~~~~~~~~~~~^^^^^^\n  File \"/Users/bhumilchoudhary/Desktop/write-yourself-a-git/libwyag.py\", line 1018, in cmd_ls_files\n    index = index_read(repo)\n  File \"/Users/bhumilchoudhary/Desktop/write-yourself-a-git/libwyag.py\", line 915, in index_read\n    assert version == 2, (\n           ^^^^^^^^^^^^\nAssertionError: wyag only supports index file version 2 (got version 4); run 'git update-index --index-version 2' to convert .git/index\n"
+      },
+      "before_state": {
+        "objects": [
+          "28/c91554fc081401c4df62299b148248bb96f49d",
+          "4a/58007052a65fbc2fc3f910f2855f45a4058e74",
+          "65/b2df87f7df3aeedef04be96703e55ac19c2cfb",
+          "a2/20fa65648d626f160275fbb08a3e8dda6e1924",
+          "d8/f02a38c997f96ae9136cc7daefb944830e68da"
+        ],
+        "refs": {
+          "refs/heads/master": "a220fa65648d626f160275fbb08a3e8dda6e1924"
+        },
+        "index_version": 4,
+        "index_sha256": "1d3ffcaecd7504544add5d681dbb5b4025dde01a2d59aefc092aebea4709e834"
+      },
+      "after_state": {
+        "objects": [
+          "28/c91554fc081401c4df62299b148248bb96f49d",
+          "4a/58007052a65fbc2fc3f910f2855f45a4058e74",
+          "65/b2df87f7df3aeedef04be96703e55ac19c2cfb",
+          "a2/20fa65648d626f160275fbb08a3e8dda6e1924",
+          "d8/f02a38c997f96ae9136cc7daefb944830e68da"
+        ],
+        "refs": {
+          "refs/heads/master": "a220fa65648d626f160275fbb08a3e8dda6e1924"
+        },
+        "index_version": 4,
+        "index_sha256": "1d3ffcaecd7504544add5d681dbb5b4025dde01a2d59aefc092aebea4709e834"
+      },
+      "passed": true
+    },
+    {
+      "name": "index_read_version_2_corrected_invocation",
+      "inputs": {
+        "index_version": 2,
+        "command": [
+          "/Users/bhumilchoudhary/Desktop/write-yourself-a-git/wyag",
+          "ls-files"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "stdout": "notes.txt\nsecond file.txt\n",
+        "entries": [
+          "notes.txt",
+          "second file.txt"
+        ]
+      },
+      "actual": {
+        "wyag_ls_files": {
+          "args": [
+            "/Users/bhumilchoudhary/Desktop/write-yourself-a-git/wyag",
+            "ls-files"
+          ],
+          "returncode": 0,
+          "stdout": "notes.txt\nsecond file.txt\n",
+          "stderr": ""
+        },
+        "git_ls_files": {
+          "args": [
+            "git",
+            "ls-files"
+          ],
+          "returncode": 0,
+          "stdout": "notes.txt\nsecond file.txt\n",
+          "stderr": ""
+        },
+        "parsed_entries": [
+          "notes.txt",
+          "second file.txt"
+        ]
+      },
+      "before_state": {
+        "objects": [
+          "28/c91554fc081401c4df62299b148248bb96f49d",
+          "4a/58007052a65fbc2fc3f910f2855f45a4058e74",
+          "65/b2df87f7df3aeedef04be96703e55ac19c2cfb",
+          "a2/20fa65648d626f160275fbb08a3e8dda6e1924",
+          "d8/f02a38c997f96ae9136cc7daefb944830e68da"
+        ],
+        "refs": {
+          "refs/heads/master": "a220fa65648d626f160275fbb08a3e8dda6e1924"
+        },
+        "index_version": 2,
+        "index_sha256": "9fe78e0b249ad98b888590f26171661e3c0eccf4650aaa9fcaf02f5172eb06f6"
+      },
+      "after_state": {
+        "objects": [
+          "28/c91554fc081401c4df62299b148248bb96f49d",
+          "4a/58007052a65fbc2fc3f910f2855f45a4058e74",
+          "65/b2df87f7df3aeedef04be96703e55ac19c2cfb",
+          "a2/20fa65648d626f160275fbb08a3e8dda6e1924",
+          "d8/f02a38c997f96ae9136cc7daefb944830e68da"
+        ],
+        "refs": {
+          "refs/heads/master": "a220fa65648d626f160275fbb08a3e8dda6e1924"
+        },
+        "index_version": 2,
+        "index_sha256": "9fe78e0b249ad98b888590f26171661e3c0eccf4650aaa9fcaf02f5172eb06f6"
+      },
+      "passed": true
+    }
+  ],
+  "tool_versions": {
+    "python3": "Python 3.14.7",
+    "git": "git version 2.55.0",
+    "make": "GNU Make 3.81",
+    "emacs": "GNU Emacs 31.1"
+  }
+}
