@@ -200,3 +200,23 @@ cmp file1 file2
 step THIS WAS A TRIUMPH
 step "I'M MAKING A NOTE HERE"
 step "HUGE SUCCESS"
+
+step "hash-object argument contract"
+printf 'alpha\n' > notes.txt
+objects_before=$(find left/.git/objects -type f | sort)
+(cd left && "$wyag" hash-object ../notes.txt) > hash1
+git hash-object notes.txt > hash2
+cmp --quiet hash1 hash2
+(cd left && "$wyag" hash-object -t blob ../notes.txt) > hash1
+cmp --quiet hash1 hash2
+if (cd left && "$wyag" hash-object -t invalid ../notes.txt) > invalid.out 2> invalid.err; then
+    echo "hash-object accepted an unsupported type" >&2
+    exit 1
+fi
+grep -q "invalid choice" invalid.err
+objects_after=$(find left/.git/objects -type f | sort)
+test "$objects_before" = "$objects_after"
+(cd left && "$wyag" hash-object -w ../notes.txt) > hash1
+(cd right && git hash-object -w ../notes.txt) > hash2
+cmp --quiet hash1 hash2
+test -f "left/.git/objects/$(cut -c1-2 hash1)/$(cut -c3- hash1)"

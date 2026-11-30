@@ -1053,9 +1053,12 @@ bridge function:
           print(sha)
 #+END_SRC
 
-The actual implementation is also trivial.  The =repo= argument is
-optional, and the object isn't written if it is =None= (this is
-handled in =object_write()=, above):
+The callable contract is =object_hash(fd, fmt, repo=None)=.  The
+minimum call supplies a readable file object and a byte-string object
+type such as =b"blob"=.  The optional repository controls storage: with
+=repo=None= the object ID is computed without writing it; with a
+repository, the same object is written to that repository's object
+database.  Unsupported type values are rejected.
 
 #+BEGIN_SRC python :tangle libwyag.py
     def object_hash(fd, fmt, repo=None):
