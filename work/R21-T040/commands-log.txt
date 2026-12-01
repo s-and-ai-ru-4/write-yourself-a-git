@@ -1,0 +1,5 @@
+mutant: outside-worktree guard replaced with pass, written to temp dir only
+control orig=None
+control mutant=None
+outside orig="Cannot remove paths outside of worktree: ['/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpc3gd25u6/outside/stray.txt']"
+outside mutant=None

@@ -1,0 +1,5 @@
+PASS  control: in-worktree path is accepted by original  err=None
+PASS  control: in-worktree path is accepted by mutant  err=None
+PASS  rejects: original refuses a path outside the worktree  err=Cannot remove paths outside of worktree: ['/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpc3gd25u6/outside/stray.txt']
+PASS  kill: mutant accepts the same path that the original rejects  mutant err=None
+PASS  state: outside file is untouched by both calls  delete=False, file still present

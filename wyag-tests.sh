@@ -197,6 +197,29 @@ cmp file1 file2
 
 
 
+step "rm regression"
+cd left
+echo "alpha" > notes.txt
+echo "beta" > "my file.txt"
+"$wyag" add notes.txt "my file.txt"
+"$wyag" rm "my file.txt"
+test ! -e "my file.txt"
+"$wyag" ls-files > ../file1
+cd ../right
+echo "alpha" > notes.txt
+echo "beta" > "my file.txt"
+git add notes.txt "my file.txt"
+git rm -qf "my file.txt"
+git ls-files > ../file2
+cd ..
+cmp file1 file2
+cd left
+if "$wyag" rm ../file1 2>/dev/null; then
+    echo "Expected wyag rm to reject path outside worktree"
+    exit 1
+fi
+cd ..
+
 step THIS WAS A TRIUMPH
 step "I'M MAKING A NOTE HERE"
 step "HUGE SUCCESS"

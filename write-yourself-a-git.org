@@ -3473,6 +3473,7 @@ is what the =git rm= command does.
 
   def cmd_rm(args):
       repo = repo_find()
+      # Delegates to rm(), which rejects any path outside repo.worktree before modifying the index or filesystem.
       rm(repo, args.path)
 #+END_src
 
