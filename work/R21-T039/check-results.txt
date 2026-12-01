@@ -1,0 +1,8 @@
+PASS  success: runner exits 0 when all steps pass  rc=0 err=
+PASS  success: runner reports all steps passed  success line present
+PASS  cleanup: temp dir is removed after success  temp=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmp.gKONzxDtDW
+PASS  failure: runner propagates the check's exit status (3)  rc=3
+PASS  failure: runner does not report success  no success line
+PASS  cleanup: temp dir is removed after failure  temp=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmp.NdiU3X7L5c
+PASS  edge: failing make test stops the runner with non-zero exit  rc=2
+PASS  edge: check is not run after a failing build step  stub output absent

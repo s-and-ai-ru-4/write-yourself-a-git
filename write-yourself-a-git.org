@@ -1979,6 +1979,7 @@ Let's get started.  As usual, we need a subparser:
 A wrapper function:
 
 #+BEGIN_SRC python :tangle libwyag.py
+  # Tooling note: this wrapper uses tree_checkout as-is; tree_checkout does not yet write file contents or recurse into subtrees.
   def cmd_checkout(args):
       repo = repo_find()
 
