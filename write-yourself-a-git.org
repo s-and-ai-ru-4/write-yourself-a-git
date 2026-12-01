@@ -3558,6 +3558,7 @@ PATH is one or more file(s) to stage.  The bridge is as boring as can be.
 
   def cmd_add(args):
       repo = repo_find()
+      # Paths arrive as argv items; the shell expands wildcards before this runs, so no glob happens here.
       add(repo, args.path)
 #+END_src
 

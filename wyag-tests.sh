@@ -197,6 +197,23 @@ cmp file1 file2
 
 
 
+step "add path quoting and literal wildcard"
+cd left
+echo "beta" > "my file.txt"
+echo "star" > 'a*b.txt'
+echo "unrelated" > axb.txt
+"$wyag" add "my file.txt" 'a*b.txt'
+"$wyag" ls-files | sort > ../file1
+cd ../right
+echo "beta" > "my file.txt"
+echo "star" > 'a*b.txt'
+echo "unrelated" > axb.txt
+git --literal-pathspecs add -- "my file.txt" 'a*b.txt'
+git ls-files | sort > ../file2
+cd ..
+cmp file1 file2
+! grep -q "axb.txt" file1
+
 step THIS WAS A TRIUMPH
 step "I'M MAKING A NOTE HERE"
 step "HUGE SUCCESS"
