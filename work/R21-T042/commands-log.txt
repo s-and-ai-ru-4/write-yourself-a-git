@@ -1,0 +1,106 @@
+$ git init -q -b master  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpnfowgcey/ref)
+exit=0
+
+$ git add notes.txt  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpnfowgcey/ref)
+exit=0
+
+$ git commit -q -m init  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpnfowgcey/ref)
+exit=0
+
+$ git add notes.txt  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpnfowgcey/ref)
+exit=0
+
+$ /Users/dhananjai/write-yourself-a-git/wyag init  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpnfowgcey/wyag)
+exit=0
+
+$ /Users/dhananjai/write-yourself-a-git/wyag add notes.txt  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpnfowgcey/wyag)
+exit=0
+
+$ /Users/dhananjai/write-yourself-a-git/wyag commit -m init  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpnfowgcey/wyag)
+exit=0
+
+$ /Users/dhananjai/write-yourself-a-git/wyag add notes.txt  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpnfowgcey/wyag)
+exit=0
+
+$ /Users/dhananjai/write-yourself-a-git/wyag status  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpnfowgcey/wyag)
+exit=0
+On branch master.
+Changes to be committed:
+  modified: notes.txt
+
+Changes not staged for commit:
+
+Untracked files:
+  my file.txt
+
+$ git ls-files --stage  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpnfowgcey/ref)
+exit=0
+100644 9fbf57365b84784b8727fbc6072d446189878f23 0	notes.txt
+
+$ git ls-files --stage  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpnfowgcey/wyag)
+exit=0
+100644 9fbf57365b84784b8727fbc6072d446189878f23 0	notes.txt
+
+$ git hash-object notes.txt  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpnfowgcey/ref)
+exit=0
+9fbf57365b84784b8727fbc6072d446189878f23
+
+$ git hash-object notes.txt  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpnfowgcey/wyag)
+exit=0
+9fbf57365b84784b8727fbc6072d446189878f23
+
+$ git diff --cached --name-only  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpnfowgcey/wyag)
+exit=0
+notes.txt
+
+$ /Users/dhananjai/write-yourself-a-git/wyag status  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpnfowgcey/wyag)
+exit=0
+HEAD detached at 96d49f895c8252e104f4275f6bcce67e305e4fc3
+Changes to be committed:
+  modified: notes.txt
+
+Changes not staged for commit:
+
+Untracked files:
+  my file.txt
+
+$ /Users/dhananjai/write-yourself-a-git/wyag status  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpnfowgcey/wyag)
+exit=1
+Traceback (most recent call last):
+  File "/Users/dhananjai/write-yourself-a-git/wyag", line 4, in <module>
+    libwyag.main()
+    ~~~~~~~~~~~~^^
+  File "/Users/dhananjai/write-yourself-a-git/libwyag.py", line 65, in main
+    case "status"       : cmd_status(args)
+                          ~~~~~~~~~~^^^^^^
+  File "/Users/dhananjai/write-yourself-a-git/libwyag.py", line 1150, in cmd_status
+    cmd_status_branch(repo)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/dhananjai/write-yourself-a-git/libwyag.py", line 1166, in cmd_status_branch
+    branch = branch_get_active(repo)
+  File "/Users/dhananjai/write-yourself-a-git/libwyag.py", line 1156, in branch_get_active
+    with open(repo_file(repo, "HEAD"), "r") as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpnfowgcey/wyag/.git/HEAD'
+
+$ /Users/dhananjai/write-yourself-a-git/wyag status  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmps_1q2tfw)
+exit=1
+Traceback (most recent call last):
+  File "/Users/dhananjai/write-yourself-a-git/wyag", line 4, in <module>
+    libwyag.main()
+    ~~~~~~~~~~~~^^
+  File "/Users/dhananjai/write-yourself-a-git/libwyag.py", line 65, in main
+    case "status"       : cmd_status(args)
+                          ~~~~~~~~~~^^^^^^
+  File "/Users/dhananjai/write-yourself-a-git/libwyag.py", line 1147, in cmd_status
+    repo = repo_find()
+  File "/Users/dhananjai/write-yourself-a-git/libwyag.py", line 201, in repo_find
+    return repo_find(parent, required)
+  File "/Users/dhananjai/write-yourself-a-git/libwyag.py", line 201, in repo_find
+    return repo_find(parent, required)
+  File "/Users/dhananjai/write-yourself-a-git/libwyag.py", line 201, in repo_find
+    return repo_find(parent, required)
+  [Previous line repeated 4 more times]
+  File "/Users/dhananjai/write-yourself-a-git/libwyag.py", line 196, in repo_find
+    raise Exception("No git directory.")
+Exception: No git directory.

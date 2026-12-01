@@ -197,6 +197,12 @@ cmp file1 file2
 
 
 
+step "status branch"
+cd left
+"$wyag" status | head -n 1 > ../file1
+grep -q "^On branch " ../file1
+cd ..
+
 step THIS WAS A TRIUMPH
 step "I'M MAKING A NOTE HERE"
 step "HUGE SUCCESS"

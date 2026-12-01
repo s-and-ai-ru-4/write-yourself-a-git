@@ -3190,6 +3190,7 @@ branch, or the hash of the detached HEAD:
 
 #+begin_src python :tangle libwyag.py
   def cmd_status_branch(repo):
+      # Reads .git/HEAD directly (no external git subprocess); detached HEAD requires object_find("HEAD") to resolve.
       branch = branch_get_active(repo)
       if branch:
           print(f"On branch {branch}.")

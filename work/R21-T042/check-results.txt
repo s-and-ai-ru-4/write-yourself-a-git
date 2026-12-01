@@ -1,0 +1,11 @@
+PASS  success: wyag init exits 0 and creates .git  rc=0
+PASS  success: wyag status exits 0 with stubbed external git  rc=0 err=
+PASS  branch: cmd_status_branch reports active branch  stdout=['On branch master.', 'Changes to be committed:']
+PASS  state: index entries match Git CLI  git='100644 9fbf57365b84784b8727fbc6072d446189878f23 0\tnotes.txt' wyag='100644 9fbf57365b84784b8727fbc6072d446189878f23 0\tnotes.txt'
+PASS  state: blob hash of notes.txt matches Git CLI  git=9fbf57365b84784b8727fbc6072d446189878f23 wyag=9fbf57365b84784b8727fbc6072d446189878f23
+PASS  state: only notes.txt is staged (my file.txt remains unstaged)  staged=['notes.txt']
+PASS  detached: cmd_status_branch reports detached HEAD sha  stdout=['HEAD detached at 96d49f895c8252e104f4275f6bcce67e305e4fc3', 'Changes to be committed:']
+PASS  missing-dep: status fails non-zero when .git/HEAD is missing  rc=1 err=rrno 2] No such file or directory: '/private/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpnfowgcey/wyag/.git/HEAD'
+PASS  edge: wyag status outside a repo exits non-zero  rc=1 err=yourself-a-git/libwyag.py", line 196, in repo_find
+    raise Exception("No git directory.")
+Exception: No git directory.
