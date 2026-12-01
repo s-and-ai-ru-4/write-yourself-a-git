@@ -1,0 +1,70 @@
+$ /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -c import sys; sys.path.insert(0, '/Users/dhananjai/write-yourself-a-git'); import libwyag; libwyag.main(sys.argv[1:]) init  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmp0cm9qzbq/wy)
+exit=0
+
+$ /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -c import sys; sys.path.insert(0, '/Users/dhananjai/write-yourself-a-git'); import libwyag; libwyag.main(sys.argv[1:]) add notes.txt my file.txt  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmp0cm9qzbq/wy)
+exit=0
+
+$ git ls-files --stage  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmp0cm9qzbq/wy)
+exit=0
+100644 4a58007052a65fbc2fc3f910f2855f45a4058e74 0	notes.txt
+100644 65b2df87f7df3aeedef04be96703e55ac19c2cfb 0	my file.txt
+
+$ /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -c import sys; sys.path.insert(0, '/Users/dhananjai/write-yourself-a-git'); import libwyag; libwyag.main(sys.argv[1:]) commit -m first  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmp0cm9qzbq/wy)
+exit=0
+
+$ git log -1 --format=%s  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmp0cm9qzbq/wy)
+exit=0
+first
+
+$ git log -1 --format=%s  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmp0cm9qzbq/wy)
+exit=0
+first
+
+$ git fsck --no-dangling  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmp0cm9qzbq/wy)
+exit=128
+error: bad index file sha1 signature
+fatal: index file corrupt
+
+$ git ls-files --stage  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmp0cm9qzbq/wy)
+exit=0
+100644 4a58007052a65fbc2fc3f910f2855f45a4058e74 0	notes.txt
+100644 65b2df87f7df3aeedef04be96703e55ac19c2cfb 0	my file.txt
+
+$ git checkout -q --detach  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmp0cm9qzbq/wy)
+exit=0
+
+$ /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -c import sys; sys.path.insert(0, '/Users/dhananjai/write-yourself-a-git'); import libwyag; libwyag.main(sys.argv[1:]) add second.txt  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmp0cm9qzbq/wy)
+exit=0
+
+$ /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -c import sys; sys.path.insert(0, '/Users/dhananjai/write-yourself-a-git'); import libwyag; libwyag.main(sys.argv[1:]) commit -m second  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmp0cm9qzbq/wy)
+exit=0
+
+$ git log -1 --format=%s  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmp0cm9qzbq/wy)
+exit=0
+second
+
+$ git log -1 --format=%s  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmp0cm9qzbq/wy)
+exit=0
+second
+
+$ /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -c import sys; sys.path.insert(0, '/Users/dhananjai/write-yourself-a-git'); import libwyag; libwyag.main(sys.argv[1:]) commit -m nope  (cwd=/var/folders/25/6_5f1cbj3lz16px845y64fq80000gn/T/tmpu4zjg43y)
+exit=1
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys; sys.path.insert(0, '/Users/dhananjai/write-yourself-a-git'); import libwyag; libwyag.main(sys.argv[1:])
+                                                                                             ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/dhananjai/write-yourself-a-git/libwyag.py", line 56, in main
+    case "commit"       : cmd_commit(args)
+                          ~~~~~~~~~~^^^^^^
+  File "/Users/dhananjai/write-yourself-a-git/libwyag.py", line 1541, in cmd_commit
+    repo = repo_find()
+  File "/Users/dhananjai/write-yourself-a-git/libwyag.py", line 201, in repo_find
+    return repo_find(parent, required)
+  File "/Users/dhananjai/write-yourself-a-git/libwyag.py", line 201, in repo_find
+    return repo_find(parent, required)
+  File "/Users/dhananjai/write-yourself-a-git/libwyag.py", line 201, in repo_find
+    return repo_find(parent, required)
+  [Previous line repeated 4 more times]
+  File "/Users/dhananjai/write-yourself-a-git/libwyag.py", line 196, in repo_find
+    raise Exception("No git directory.")
+Exception: No git directory.

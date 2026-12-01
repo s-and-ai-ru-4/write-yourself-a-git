@@ -197,6 +197,19 @@ cmp file1 file2
 
 
 
+step "commit state transition"
+printf '[user]\n\tname = wyag-tests.sh\n\temail = wyag@example.com\n' > "$testdir/.gitconfig"
+cd left
+echo "alpha" > commit_notes.txt
+"$wyag" add commit_notes.txt
+git ls-files --stage > ../idx_before
+HOME="$testdir" "$wyag" commit -m "wyag commit test"
+git ls-files --stage > ../idx_after
+cmp ../idx_before ../idx_after
+test "$(cat .git/HEAD)" = "ref: refs/heads/master"
+test "$(git log -1 --format=%s)" = "wyag commit test"
+cd ..
+
 step THIS WAS A TRIUMPH
 step "I'M MAKING A NOTE HERE"
 step "HUGE SUCCESS"

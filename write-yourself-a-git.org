@@ -3911,7 +3911,7 @@ All what remains to write is =cmd_commit=, the bridge function to the
               fd.write(commit + "\n")
       else: # Otherwise, we update HEAD itself.
           with open(repo_file(repo, "HEAD"), "w") as fd:
-              fd.write("\n")
+              fd.write(commit + "\n")
 #+end_src
 
 And we're done!
